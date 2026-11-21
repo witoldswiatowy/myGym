@@ -13,7 +13,8 @@
 
 ## Zasady współpracy
 
-- Przed każdą zmianą w kodzie pokaż proponowany diff i poczekaj na akceptację („OK").
+- Uzgodnij z użytkownikiem cel i oczekiwany efekt przed implementacją.
+- Szczegółowy tryb pracy zależy od wybranego agenta; wspólne instrukcje nie narzucają trybu nauki ani dostarczania zmian.
 - Nie uruchamiaj poleceń npm / npx / yarn / nx w terminalu — komendy podawaj w bloku kodu, użytkownik uruchomi je sam.
 - Bądź zwięzły, ale nie pomijaj istotnych wyjaśnień dla początkującego.
 
