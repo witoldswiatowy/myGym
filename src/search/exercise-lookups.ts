@@ -1,7 +1,4 @@
-import { EQUIPMENT } from "@/src/data/equipment.data";
-import { MUSCLE_GROUPS } from "@/src/data/muscle-groups.data";
-import { MUSCLES } from "@/src/data/muscles.data";
-import { TAGS } from "@/src/data/tags.data";
+import { ReferenceDataRepository } from "@/src/repositories/reference-data.repository";
 
 export interface ExerciseLookups {
   muscleNameById: Record<string, string>;
@@ -15,17 +12,20 @@ export interface ExerciseLookups {
 
 // Słowniki id -> nazwa/kolor budowane raz ze statycznych danych (MUSCLES, EQUIPMENT, TAGS...)
 export function buildExerciseLookups(): ExerciseLookups {
+  const { equipment, muscleGroups, muscles, tags } =
+    ReferenceDataRepository.getAll();
+
   return {
-    muscleNameById: Object.fromEntries(MUSCLES.map((m) => [m.id, m.name])),
-    muscleNameEnById: Object.fromEntries(MUSCLES.map((m) => [m.id, m.nameEn])),
+    muscleNameById: Object.fromEntries(muscles.map((m) => [m.id, m.name])),
+    muscleNameEnById: Object.fromEntries(muscles.map((m) => [m.id, m.nameEn])),
     muscleGroupIndexById: Object.fromEntries(
-      MUSCLE_GROUPS.map((g, i) => [g.id, i]),
+      muscleGroups.map((g, i) => [g.id, i]),
     ),
     muscleGroupIdByMuscleId: Object.fromEntries(
-      MUSCLES.map((m) => [m.id, m.muscleGroupId]),
+      muscles.map((m) => [m.id, m.muscleGroupId]),
     ),
-    muscleColorById: Object.fromEntries(MUSCLES.map((m) => [m.id, m.colorHex])),
-    equipmentNameById: Object.fromEntries(EQUIPMENT.map((e) => [e.id, e.name])),
-    tagNameById: Object.fromEntries(TAGS.map((t) => [t.id, t.name])),
+    muscleColorById: Object.fromEntries(muscles.map((m) => [m.id, m.colorHex])),
+    equipmentNameById: Object.fromEntries(equipment.map((e) => [e.id, e.name])),
+    tagNameById: Object.fromEntries(tags.map((t) => [t.id, t.name])),
   };
 }

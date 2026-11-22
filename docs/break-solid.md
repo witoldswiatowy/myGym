@@ -210,19 +210,19 @@ logika jest „przyspawana" do konkretnej implementacji.
 to jako kompromis i sugeruje rozważenie interfejsu, gdy pojawi się potrzeba testów.
 **Propozycja:** interfejsy repozytoriów + przekazywanie przez parametr/Context.
 
-### D2. 🔴 UI sięga bezpośrednio do plików `*.data.ts`, omijając warstwę danych
+~~### D2. 🔴 UI sięga bezpośrednio do plików `*.data.ts`, omijając warstwę danych~~ **DONE**
 
-**Lokalizacja:**
-[ExercisesScreen — import EQUIPMENT/MUSCLE_GROUPS/MUSCLES/TAGS, linie 8–11](../app/exercises/index.tsx#L8-L11),
-[AddExerciseModal — import EQUIPMENT/MUSCLES/TAGS, linie 2–4](../src/components/exercises/add-exercise-modal.tsx#L2-L4)
+**Lokalizacja:** [ReferenceDataRepository](../src/repositories/reference-data.repository.ts),
+[AddExerciseModal](../src/components/exercises/add-exercise-modal.tsx),
+[buildExerciseLookups](../src/search/exercise-lookups.ts).
 
-Dane referencyjne (mięśnie, sprzęt, tagi, grupy) są importowane wprost z modułów
-danych. Dla ćwiczeń istnieje repozytorium, ale dla słowników — nie; UI zależy od
-konkretnego źródła.
+Dane referencyjne (mięśnie, grupy mięśni, sprzęt i tagi) są pobierane przez
+`ReferenceDataRepository`. Komponent formularza i builder lookupów nie importują
+bezpośrednio modułów `*.data.ts`; te pozostają źródłem danych repozytorium.
+Synchroniczny odczyt zachowuje dotychczasową dostępność statycznych słowników.
 
-**Niespójność z ADR:** [ADR 0004](adr/0004-wzorzec-repository.md) mówi, że **cały**
-dostęp do danych idzie przez repozytoria. **Propozycja:** dodać repozytoria/serwisy
-słowników (np. `ReferenceDataRepository`) i pobierać dane przez nie.
+Rozwiązanie realizuje zasadę z [ADR 0004](adr/0004-wzorzec-repository.md):
+dostęp do danych referencyjnych przechodzi przez repozytorium.
 
 ### D3. 🟡 `WorkoutRepository` zależy bezpośrednio od `ExerciseRepository`
 

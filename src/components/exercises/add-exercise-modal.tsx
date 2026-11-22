@@ -1,8 +1,6 @@
 import { localStyles } from "@/src/components/exercises/exercises.style";
-import { EQUIPMENT } from "@/src/data/equipment.data";
-import { MUSCLES } from "@/src/data/muscles.data";
-import { TAGS } from "@/src/data/tags.data";
 import type { ExerciseFormValues } from "@/src/models/ExerciseFormValues";
+import { ReferenceDataRepository } from "@/src/repositories/reference-data.repository";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import ExerciseForm from "./exercise-form";
 
@@ -17,6 +15,8 @@ export default function AddExerciseModal({
   onClose,
   onSave,
 }: AddExerciseModalProps) {
+  const { equipment, muscles, tags } = ReferenceDataRepository.getAll();
+
   return (
     <Modal
       animationType="slide"
@@ -35,9 +35,9 @@ export default function AddExerciseModal({
           </View>
 
           <ExerciseForm
-            muscles={MUSCLES}
-            equipment={EQUIPMENT}
-            tags={TAGS}
+            muscles={muscles}
+            equipment={equipment}
+            tags={tags}
             onCancel={onClose}
             onSave={onSave}
           />
