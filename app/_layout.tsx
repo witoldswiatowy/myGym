@@ -41,7 +41,7 @@ export default function RootLayout() {
               <Ionicons
                 name={focused ? "home" : "home-outline"}
                 size={size}
-                color={color}
+                color={typeof color === "number" ? undefined : color ?? undefined}
               />
             ),
           }}
@@ -54,7 +54,7 @@ export default function RootLayout() {
               <Ionicons
                 name={focused ? "barbell" : "barbell-outline"}
                 size={size}
-                color={color}
+                color={typeof color === "number" ? undefined : color ?? undefined}
               />
             ),
           }}
@@ -67,7 +67,7 @@ export default function RootLayout() {
               <Ionicons
                 name={focused ? "time" : "time-outline"}
                 size={size}
-                color={color}
+                color={typeof color === "number" ? undefined : color ?? undefined}
               />
             ),
           }}
@@ -80,7 +80,7 @@ export default function RootLayout() {
               <Ionicons
                 name={focused ? "calendar" : "calendar-outline"}
                 size={size}
-                color={color}
+                color={typeof color === "number" ? undefined : color ?? undefined}
               />
             ),
           }}
@@ -99,7 +99,7 @@ export default function RootLayout() {
               <Ionicons
                 name={focused ? "menu" : "menu-outline"}
                 size={size}
-                color={color}
+                color={typeof color === "number" ? undefined : color ?? undefined}
               />
             ),
           }}
@@ -107,13 +107,13 @@ export default function RootLayout() {
         <Tabs.Screen
           name="exercises/index"
           options={{
-            href: null,
+            tabBarButton: () => null,
           }}
         />
         <Tabs.Screen
           name="about-me/index"
           options={{
-            href: null,
+            tabBarButton: () => null,
           }}
         />
       </Tabs>
