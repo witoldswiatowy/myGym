@@ -166,17 +166,19 @@ Komponent przyjmuje `muscleNameById`, `muscleColorById`, `equipmentNameById`,
 **Propozycja:** przekazać jeden, gotowy do renderu obiekt wiersza (view-model)
 przygotowany wyżej, zamiast surowych słowników do rozwiązywania w komponencie.
 
-### I2. 🟡 Modale dostają pełny setter stanu zamiast wąskiego callbacku
+### I2. ✅ Modale dostają wąski kontrakt propsów — DONE
 
 **Lokalizacja:**
-[WorkoutSetTypeModalProps](../src/components/workout/workout-set-type-modal.tsx#L15-L21),
-[WorkoutWeightUnitModalProps](../src/components/workout/workout-weight-unit-modal.tsx#L9-L14)
+[WorkoutSetTypeModalProps](../src/components/workout/workout-set-type-modal.tsx#L9),
+[WorkoutWeightUnitModalProps](../src/components/workout/workout-weight-unit-modal.tsx#L8)
 
-Propsy zawierają `React.Dispatch<React.SetStateAction<…>>`. Komponent dostaje
-**całą** możliwość sterowania stanem rodzica, choć potrzebuje jedynie „zamknij"
-i „wybrano opcję". To wyciek implementacji stanu rodzica do dziecka.
+**Zrealizowano:** oba modale otrzymują wyłącznie flagę widoczności oraz callbacki
+`onClose` i `onSelect` z typem wybranej opcji. Ekran treningu mapuje stan celu na
+flagę widoczności i przekazuje zamknięcie jako callback; modale nie dostają
+identyfikatorów celu ani setterów stanu rodzica.
 
-**Propozycja:** wąski kontrakt: `onClose: () => void` + `onSelect: (v) => void`.
+Tło i systemowy przycisk powrotu wywołują `onClose`. Wybór typu serii lub
+jednostki nadal aktualizuje właściwy set i zamyka modal.
 
 ### I3. 🟢 Repozytoria jako monolityczne obiekty (read + write razem)
 

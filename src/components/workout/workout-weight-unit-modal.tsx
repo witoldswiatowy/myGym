@@ -6,17 +6,15 @@ type WeightUnit = "kg" | "lb";
 const SET_WEIGHT_UNIT_OPTIONS: WeightUnit[] = ["kg", "lb"];
 
 type WorkoutWeightUnitModalProps = {
-  weightUnitSelectTarget: { exerciseId: string; setId: string } | null;
-  setWeightUnitSelectTarget: React.Dispatch<
-    React.SetStateAction<{ exerciseId: string; setId: string } | null>
-  >;
-  selectWeightUnit: (nextUnit: WeightUnit) => void;
+  isVisible: boolean;
+  onClose: () => void;
+  onSelect: (nextUnit: WeightUnit) => void;
 };
 
 export default function WorkoutWeightUnitModal({
-  weightUnitSelectTarget,
-  setWeightUnitSelectTarget,
-  selectWeightUnit,
+  isVisible,
+  onClose,
+  onSelect,
 }: WorkoutWeightUnitModalProps) {
   return (
     <Modal
@@ -26,18 +24,18 @@ export default function WorkoutWeightUnitModal({
       //animacja może być zbędna dla tego typu wyboru, bo i tak jest szybki, a bez animacji jest bardziej responsywny
       //podomno nawet 200 ms może być zauważalne, a tu chcemy, żeby było jak najszybciej
       //po za tym przy szybkkim wyborze opcji, było zauważalne opóźnienie w zamykaniu modala, co mogło być frustrujące, więc zrezygnowałem z animacji
-      visible={!!weightUnitSelectTarget}
-      onRequestClose={() => setWeightUnitSelectTarget(null)}
+      visible={isVisible}
+      onRequestClose={onClose}
     >
       <Pressable
         style={localStyles.typeModalBackdrop}
-        onPress={() => setWeightUnitSelectTarget(null)}
+        onPress={onClose}
       >
         <View style={localStyles.typeModalCard}>
           {SET_WEIGHT_UNIT_OPTIONS.map((unitOption) => (
             <Pressable
               key={unitOption}
-              onPress={() => selectWeightUnit(unitOption)}
+              onPress={() => onSelect(unitOption)}
               style={localStyles.typeOptionRow}
             >
               <Text style={localStyles.typeOptionText}>{unitOption}</Text>

@@ -95,15 +95,15 @@ export default function WorkoutScreen() {
       </ScrollView>
 
       <WorkoutSetTypeModal
-        typeSelectTarget={typeSelectTarget}
-        setTypeSelectTarget={setTypeSelectTarget}
-        selectSetType={selectSetType}
+        isVisible={typeSelectTarget !== null}
+        onClose={() => setTypeSelectTarget(null)}
+        onSelect={selectSetType}
       />
 
       <WorkoutWeightUnitModal
-        weightUnitSelectTarget={weightUnitSelectTarget}
-        setWeightUnitSelectTarget={setWeightUnitSelectTarget}
-        selectWeightUnit={selectWeightUnit}
+        isVisible={weightUnitSelectTarget !== null}
+        onClose={() => setWeightUnitSelectTarget(null)}
+        onSelect={selectWeightUnit}
       />
     </Screen>
   );

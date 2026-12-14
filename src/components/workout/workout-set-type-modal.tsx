@@ -7,44 +7,37 @@ import {
 import { localStyles } from "./workout.style";
 
 type WorkoutSetTypeModalProps = {
-  typeSelectTarget: { exerciseId: string; setId: string } | null;
-  setTypeSelectTarget: React.Dispatch<
-    React.SetStateAction<{ exerciseId: string; setId: string } | null>
-  >;
-  selectSetType: (nextType: SetType) => void;
+  isVisible: boolean;
+  onClose: () => void;
+  onSelect: (nextType: SetType) => void;
 };
 
 export default function WorkoutSetTypeModal({
-  typeSelectTarget,
-  setTypeSelectTarget,
-  selectSetType,
+  isVisible,
+  onClose,
+  onSelect,
 }: WorkoutSetTypeModalProps) {
+  // WorkoutScreen ustawia typeSelectTarget po kliknięciu przycisku w WorkoutSetRow
+  // i przekazuje tutaj isVisible={typeSelectTarget !== null}. Zmiana stanu
+  // powoduje ponowne renderowanie ekranu: true pokazuje modal, false go ukrywa.
+  // onClose zamyka modal po tapnięciu tła lub systemowym powrocie, a onSelect
+  // przekazuje wybrany typ do ekranu, który aktualizuje właściwą serię i zamyka modal.
   return (
     <Modal
       transparent
       animationType="none" //
-      visible={!!typeSelectTarget}
-      // typeSelectTarget pochodzi z index.tsx jako prop
-      // Kiedy użytkownik kliknie przycisk typu w WorkoutSetRow,
-      // setTypeSelectTarget({ exerciseId, setId }) zmienia stan w index.tsx
-      // React re-renderuje ten komponent z nową wartością prop
-      // !!typeSelectTarget konwertuje: null → false, obiekt → true
-      // Gdy true, modal się wyświetla; gdy false, się chowa
-      //-------------------------------
-      // Modal otwiera się gdy typeSelectTarget != null
-      // (usetkownk kliknął przycisk w WorkoutSetRow → setTypeSelectTarget ustawił wartość)
-      // React re-renderuje → Modal dostaje nowy prop → widoczność zmienia się
-      onRequestClose={() => setTypeSelectTarget(null)}
+      visible={isVisible}
+      onRequestClose={onClose}
     >
       <Pressable
         style={localStyles.typeModalBackdrop}
-        onPress={() => setTypeSelectTarget(null)}
+        onPress={onClose}
       >
         <View style={localStyles.typeModalCard}>
           {SET_TYPE_OPTIONS.map((typeOption) => (
             <Pressable
               key={typeOption}
-              onPress={() => selectSetType(typeOption)}
+              onPress={() => onSelect(typeOption)}
               style={localStyles.typeOptionRow}
             >
               <Text style={localStyles.typeOptionText}>
