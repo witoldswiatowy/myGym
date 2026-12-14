@@ -1,17 +1,11 @@
 import { Screen } from "@/src/components/common/Screen";
-import { TrainingDay } from "@/src/models/TrainingDay";
+import { useHistoryScreen } from "@/src/hooks/use-history-screen";
 import { WorkoutRepository } from "@/src/repositories/workout.repository";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 export default function HistoryScreen() {
-  const [trainingDays, setTrainingDays] = useState<TrainingDay[]>([]);
-
-  useEffect(() => {
-    WorkoutRepository.getTrainingDays().then(setTrainingDays);
-  }, []);
-  //WorkoutRepository.getTrainingDays().then((result) => setTrainingDays(result));
+  const { trainingDays } = useHistoryScreen(WorkoutRepository);
 
   return (
     <Screen title="Workout History">

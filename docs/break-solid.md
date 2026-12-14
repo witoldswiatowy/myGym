@@ -205,10 +205,16 @@ przyjmuje jako argument wąski kontrakt repozytorium (`getAll`, `add`,
 obejmujący `getWorkoutDetailsWithExerciseInfo` i `updateSets`.
 [WorkoutScreen](../app/workout/index.tsx) przekazuje mu `WorkoutRepository`.
 
-**Pozostała zależność:** [HistoryScreen → WorkoutRepository](../app/history/index.tsx#L3).
-HistoryScreen nadal importuje konkretne repozytorium bezpośrednio.
+[useHistoryScreen](../src/hooks/use-history-screen.ts) przyjmuje wąski kontrakt
+z metodą `getTrainingDays`. [HistoryScreen](../app/history/index.tsx) przekazuje
+mu `WorkoutRepository`; hook nie zależy od konkretnej implementacji.
 
-**Skutek:** utrudnione mockowanie w testach i podmiana implementacji.
+Ekrany nadal wybierają konkretne implementacje repozytoriów i przekazują je
+hookom. Dzięki temu wybór źródła danych pozostaje po stronie ekranu, a logika
+hooka zależy tylko od potrzebnego mu kontraktu.
+
+**Skutek:** hooki można testować z atrapami repozytoriów, ale ekrany nadal
+wybierają i importują konkretne implementacje.
 **Niespójność z ADR:** [ADR 0004](adr/0004-wzorzec-repository.md) wprost wskazuje
 to jako kompromis i sugeruje rozważenie interfejsu, gdy pojawi się potrzeba testów.
 **Propozycja:** rozważyć kontrakty repozytoriów i przekazywanie zależności
