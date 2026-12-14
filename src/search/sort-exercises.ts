@@ -24,28 +24,23 @@ function comparePrimaryMuscle(
   return muscleNameA.localeCompare(muscleNameB, "pl");
 }
 
-function compareByField(
-  a: Exercise,
-  b: Exercise,
-  sortKey: SortKey,
-  lookups: ExerciseLookups,
-): number {
-  let valA: string;
-  let valB: string;
-
-  if (sortKey === "equipment") {
-    valA = lookups.equipmentNameById[a.equipmentIds[0]] ?? "";
-    valB = lookups.equipmentNameById[b.equipmentIds[0]] ?? "";
-  } else if (sortKey === "tags") {
-    valA = lookups.tagNameById[a.tagIds[0]] ?? "";
-    valB = lookups.tagNameById[b.tagIds[0]] ?? "";
-  } else {
-    valA = a.name;
-    valB = b.name;
-  }
-
-  return valA.localeCompare(valB, "pl");
-}
+const comparators: Record<
+  SortKey,
+  (a: Exercise, b: Exercise, lookups: ExerciseLookups) => number
+> = {
+  name: (a, b) => a.name.localeCompare(b.name, "pl"),
+  primaryMuscle: comparePrimaryMuscle,
+  equipment: (a, b, lookups) =>
+    (lookups.equipmentNameById[a.equipmentIds[0]] ?? "").localeCompare(
+      lookups.equipmentNameById[b.equipmentIds[0]] ?? "",
+      "pl",
+    ),
+  tags: (a, b, lookups) =>
+    (lookups.tagNameById[a.tagIds[0]] ?? "").localeCompare(
+      lookups.tagNameById[b.tagIds[0]] ?? "",
+      "pl",
+    ),
+};
 
 export function sortExercises(
   exercises: Exercise[],
@@ -54,13 +49,9 @@ export function sortExercises(
   lookups: ExerciseLookups,
 ): Exercise[] {
   const dirMultiplier = sortDir === "asc" ? 1 : -1;
+  const compare = comparators[sortKey];
 
-  return [...exercises].sort((a, b) => {
-    const cmp =
-      sortKey === "primaryMuscle"
-        ? comparePrimaryMuscle(a, b, lookups)
-        : compareByField(a, b, sortKey, lookups);
-
-    return cmp * dirMultiplier;
-  });
+  return [...exercises].sort(
+    (a, b) => compare(a, b, lookups) * dirMultiplier,
+  );
 }

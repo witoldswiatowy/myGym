@@ -17,7 +17,7 @@
 | Zasada                        | Najważniejsze naruszenie                                                                | Priorytet |
 | ----------------------------- | --------------------------------------------------------------------------------------- | --------- |
 | **S** – Single Responsibility | `ExercisesScreen` jako „bóg-komponent" (dane + słowniki + sort + tworzenie modelu + UI) | 🔴        |
-| **O** – Open/Closed           | Komparator sortowania jako `if/else if` po `sortKey`                                    | 🟡        |
+| **O** – Open/Closed           | Etykiety/typy serii zduplikowane w wielu miejscach                                      | 🟡        |
 | **L** – Liskov Substitution   | Brak hierarchii — zamiast tego zduplikowane, „przypadkiem zgodne" typy serii            | 🟢        |
 | **I** – Interface Segregation | Komponenty dostają „grube" propsy i pełne settery stanu                                 | 🟡        |
 | **D** – Dependency Inversion  | Twarda zależność od konkretnych repozytoriów / `AsyncStorage` / plików `*.data.ts`      | 🔴        |
@@ -102,16 +102,14 @@ zaszyta w komponencie. Powinna trafić do warstwy domeny/repozytorium
 
 > Otwarte na rozszerzanie, zamknięte na modyfikację.
 
-### O1. 🟡 Komparator sortowania wymaga modyfikacji przy każdym nowym kluczu
+### O1. ✅ Komparator sortowania wymaga modyfikacji przy każdym nowym kluczu
 
-**Lokalizacja:** [sortedExercises, linie 95–145](../app/exercises/index.tsx#L95-L145)
+**Lokalizacja:** [sort-exercises.ts](../src/search/sort-exercises.ts)
 
-Sortowanie to rozgałęzienie `if (sortKey === "primaryMuscle") … else if
-("equipment") … else if ("tags") …`. Dodanie nowej kolumny = ingerencja w istniejącą
-funkcję.
-
-**Propozycja:** mapa strategii `Record<SortKey, (a, b) => number>`; dodanie klucza
-= dodanie wpisu, bez zmiany istniejącego kodu.
+**Zrealizowano:** wybór komparatora korzysta z mapy strategii `Record<SortKey, …>`.
+Nowy klucz sortowania wymaga dodania odpowiadającej mu strategii, bez zmiany
+istniejących komparatorów. Zachowano kierunek sortowania, polskie porównywanie
+nazw i obsługę brakujących danych; zachowanie sprawdzają testy sortowania.
 
 ### O2. 🟡 Etykiety/typy serii zduplikowane w wielu miejscach
 
@@ -273,7 +271,7 @@ brak abstrakcji `KeyValueStore`/loggera utrudnia podmianę (np. na SQLite) i tes
 1. ~~**D2** — przenieść dostęp do słowników za repozytorium/serwis (szybkie, spójne z ADR 0004).~~ **DONE**
 2. ~~**S1** — wydzielić `use-exercises-screen` + moduł sortowania (odciąża „bóg-komponent").~~ **DONE**
 3. **D1** — kontynuować wprowadzanie kontraktów repozytoriów i DI dla pozostałych zależności.
-4. **O1 / O2** — strategie sortowania + jedno źródło typów serii.
+4. ~~**O1** — strategie sortowania.~~ **DONE** **O2** — jedno źródło typów serii.
 5. **I2 / I1** — zwęzić kontrakty propsów (callbacki zamiast setterów, view-model wiersza).
 6. Pozostałe (**S2/S3/S4, O3, D3/D4, L1**) — adresować przy okazji refaktorów danych funkcji.
 
