@@ -1,11 +1,19 @@
 import { TrainingDay } from "@/src/models/TrainingDay";
-import {
-  WorkoutExerciseWithName,
-  WorkoutRepository,
-} from "@/src/repositories/workout.repository";
+import { WorkoutExercise } from "@/src/models/WorkoutExercise";
 import { useEffect, useState } from "react";
 import { WorkoutSet } from "../models/WorkoutSet";
 import { useDebouncedValue } from "./use-debounced-value";
+
+type WorkoutExerciseWithName = WorkoutExercise & { name: string };
+
+export type WorkoutScreenRepository = {
+  getWorkoutDetailsWithExerciseInfo(trainingDayId: string): Promise<{
+    day: TrainingDay | null;
+    exercises: WorkoutExerciseWithName[];
+    setsByExerciseId: Record<string, WorkoutSet[]>;
+  }>;
+  updateSets(sets: WorkoutSet[]): Promise<void>;
+};
 
 type SetForm = {
   id: string;
@@ -65,7 +73,10 @@ function toWorkoutSet(formSet: SetForm): WorkoutSet {
   };
 }
 
-export function useWorkoutScreen(trainingDayId: string | undefined) {
+export function useWorkoutScreen(
+  trainingDayId: string | undefined,
+  repository: WorkoutScreenRepository,
+) {
   const [day, setDay] = useState<TrainingDay | null>(null);
   const [exercises, setExercises] = useState<WorkoutExerciseWithName[]>([]);
   const [setsByExerciseId, setSetsByExerciseId] = useState<
@@ -121,17 +132,13 @@ export function useWorkoutScreen(trainingDayId: string | undefined) {
   useEffect(() => {
     if (!trainingDayId) return;
 
-    WorkoutRepository.getWorkoutDetailsWithExerciseInfo(trainingDayId).then(
-      (
-        details: Awaited<
-          ReturnType<typeof WorkoutRepository.getWorkoutDetailsWithExerciseInfo>
-        >,
-      ) => {
+    repository.getWorkoutDetailsWithExerciseInfo(trainingDayId).then(
+      (details) => {
         setDay(details.day);
         setExercises(details.exercises);
         setSetsByExerciseId(
           Object.fromEntries(
-            details.exercises.map((exercise: any) => {
+            details.exercises.map((exercise) => {
               const rawSets = details.setsByExerciseId[exercise.id] ?? [];
               const mappedSets = rawSets.length
                 ? rawSets.map(mapSet)
@@ -144,7 +151,7 @@ export function useWorkoutScreen(trainingDayId: string | undefined) {
         );
       },
     );
-  }, [trainingDayId]);
+  }, [trainingDayId, repository]);
 
   useEffect(() => {
     if (!trainingDayId) return; // ← nie zapisuj jeśli brak ID
@@ -158,10 +165,10 @@ export function useWorkoutScreen(trainingDayId: string | undefined) {
     if (allSets.length === 0) return;
 
     // Jeden zapis dla wszystkich setów — brak race condition
-    WorkoutRepository.updateSets(allSets).catch((error) =>
+    repository.updateSets(allSets).catch((error) =>
       console.error("Error saving sets:", error),
     );
-  }, [debouncedSetsByExerciseId, trainingDayId]); // ← zależy od debounced stanu
+  }, [debouncedSetsByExerciseId, trainingDayId, repository]); // ← zależy od debounced stanu
 
   return {
     day,

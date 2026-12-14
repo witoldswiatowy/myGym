@@ -201,12 +201,12 @@ przyjmuje jako argument wąski kontrakt repozytorium (`getAll`, `add`,
 `resetToSeed`), zamiast importować konkretną implementację.
 [ExercisesScreen](../app/exercises/index.tsx) przekazuje mu `ExerciseRepository`.
 
-**Pozostałe zależności:**
-[HistoryScreen → WorkoutRepository](../app/history/index.tsx#L3),
-[use-workout-screen → WorkoutRepository](../src/hooks/use-workout-screen.ts#L2-L5)
+[useWorkoutScreen](../src/hooks/use-workout-screen.ts) przyjmuje wąski kontrakt
+obejmujący `getWorkoutDetailsWithExerciseInfo` i `updateSets`.
+[WorkoutScreen](../app/workout/index.tsx) przekazuje mu `WorkoutRepository`.
 
-W tych miejscach konkretne repozytorium jest nadal importowane bezpośrednio,
-więc logika pozostaje związana z jego implementacją.
+**Pozostała zależność:** [HistoryScreen → WorkoutRepository](../app/history/index.tsx#L3).
+HistoryScreen nadal importuje konkretne repozytorium bezpośrednio.
 
 **Skutek:** utrudnione mockowanie w testach i podmiana implementacji.
 **Niespójność z ADR:** [ADR 0004](adr/0004-wzorzec-repository.md) wprost wskazuje

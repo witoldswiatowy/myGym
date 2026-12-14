@@ -5,6 +5,7 @@ import WorkoutSetTypeModal from "@/src/components/workout/workout-set-type-modal
 import WorkoutWeightUnitModal from "@/src/components/workout/workout-weight-unit-modal";
 import { localStyles } from "@/src/components/workout/workout.style";
 import { useWorkoutScreen } from "@/src/hooks/use-workout-screen";
+import { WorkoutRepository } from "@/src/repositories/workout.repository";
 import { spacing } from "@/src/theme/spacing";
 import { router, useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
@@ -29,7 +30,7 @@ export default function WorkoutScreen() {
     updateSetField,
     selectSetType,
     selectWeightUnit,
-  } = useWorkoutScreen(id);
+  } = useWorkoutScreen(id, WorkoutRepository);
 
   if (!day) {
     return (
