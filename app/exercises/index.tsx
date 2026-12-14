@@ -4,6 +4,7 @@ import ExerciseTableHeader from "@/src/components/exercises/exercise-table-heade
 import ExerciseTableRow from "@/src/components/exercises/exercise-table-row";
 import { localStyles } from "@/src/components/exercises/exercises.style";
 import { useExercisesScreen } from "@/src/hooks/use-exercises-screen";
+import { ExerciseRepository } from "@/src/repositories/exercise.repository";
 import {
   FlatList,
   Pressable,
@@ -26,7 +27,7 @@ export default function ExercisesScreen() {
     handleSort,
     handleSaveExercise,
     handleResetToSeed,
-  } = useExercisesScreen();
+  } = useExercisesScreen(ExerciseRepository);
 
   return (
     <Screen title="Exercise Library">

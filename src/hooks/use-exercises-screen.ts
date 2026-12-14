@@ -1,7 +1,6 @@
 import { Exercise } from "@/src/models/Exercise";
 import { createExerciseFromFormValues } from "@/src/models/exercise.factory";
 import type { ExerciseFormValues } from "@/src/models/ExerciseFormValues";
-import { ExerciseRepository } from "@/src/repositories/exercise.repository";
 import {
   buildExerciseLookups,
   ExerciseLookups,
@@ -11,7 +10,13 @@ import { SortDir, sortExercises, SortKey } from "@/src/search/sort-exercises";
 import { useEffect, useMemo, useState } from "react";
 import { useDebouncedValue } from "./use-debounced-value";
 
-export function useExercisesScreen() {
+export type ExercisesScreenRepository = {
+  getAll(): Promise<Exercise[]>;
+  add(exercise: Exercise): Promise<void>;
+  resetToSeed(): Promise<void>;
+};
+
+export function useExercisesScreen(repository: ExercisesScreenRepository) {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("name");
@@ -22,8 +27,8 @@ export function useExercisesScreen() {
   const lookups: ExerciseLookups = useMemo(() => buildExerciseLookups(), []);
 
   useEffect(() => {
-    ExerciseRepository.getAll().then(setExercises);
-  }, []);
+    repository.getAll().then(setExercises);
+  }, [repository]);
 
   function handleSort(key: SortKey) {
     if (sortKey === key) {
@@ -52,14 +57,14 @@ export function useExercisesScreen() {
   async function handleSaveExercise(values: ExerciseFormValues) {
     const newExercise = createExerciseFromFormValues(values);
 
-    await ExerciseRepository.add(newExercise);
+    await repository.add(newExercise);
     setExercises((prev) => [...prev, newExercise]);
     setIsAddModalVisible(false);
   }
 
   async function handleResetToSeed() {
-    await ExerciseRepository.resetToSeed();
-    const fresh = await ExerciseRepository.getAll();
+    await repository.resetToSeed();
+    const fresh = await repository.getAll();
     setExercises(fresh);
   }
 

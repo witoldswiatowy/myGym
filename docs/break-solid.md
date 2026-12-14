@@ -194,21 +194,25 @@ Konsument tylko do odczytu (np.
 
 > Moduły wysokopoziomowe nie powinny zależeć od niskopoziomowych — oba od abstrakcji.
 
-### D1. 🔴 Ekrany i hooki zależą od konkretnych repozytoriów (brak abstrakcji/DI)
+### D1. 🔴 Ekrany i hooki zależą od konkretnych repozytoriów — częściowo otwarte
 
-**Lokalizacja:**
-[ExercisesScreen → ExerciseRepository](../app/exercises/index.tsx#L14),
+**Wykonany krok:** [useExercisesScreen](../src/hooks/use-exercises-screen.ts)
+przyjmuje jako argument wąski kontrakt repozytorium (`getAll`, `add`,
+`resetToSeed`), zamiast importować konkretną implementację.
+[ExercisesScreen](../app/exercises/index.tsx) przekazuje mu `ExerciseRepository`.
+
+**Pozostałe zależności:**
 [HistoryScreen → WorkoutRepository](../app/history/index.tsx#L3),
 [use-workout-screen → WorkoutRepository](../src/hooks/use-workout-screen.ts#L2-L5)
 
-Repozytoria to **statyczne obiekty** importowane bezpośrednio. Nie ma interfejsu
-(`ExerciseRepository` jako typ) ani wstrzykiwania zależności, więc wysokopoziomowa
-logika jest „przyspawana" do konkretnej implementacji.
+W tych miejscach konkretne repozytorium jest nadal importowane bezpośrednio,
+więc logika pozostaje związana z jego implementacją.
 
 **Skutek:** utrudnione mockowanie w testach i podmiana implementacji.
 **Niespójność z ADR:** [ADR 0004](adr/0004-wzorzec-repository.md) wprost wskazuje
 to jako kompromis i sugeruje rozważenie interfejsu, gdy pojawi się potrzeba testów.
-**Propozycja:** interfejsy repozytoriów + przekazywanie przez parametr/Context.
+**Propozycja:** rozważyć kontrakty repozytoriów i przekazywanie zależności
+przez parametr/Context także dla pozostałych miejsc.
 
 ~~### D2. 🔴 UI sięga bezpośrednio do plików `*.data.ts`, omijając warstwę danych~~ **DONE**
 
@@ -260,9 +264,9 @@ brak abstrakcji `KeyValueStore`/loggera utrudnia podmianę (np. na SQLite) i tes
 
 ## Rekomendowana kolejność działań
 
-1. **D2** — przenieść dostęp do słowników za repozytorium/serwis (szybkie, spójne z ADR 0004).
-2. **S1** — wydzielić `use-exercises-screen` + moduł sortowania (odciąża „bóg-komponent").
-3. **D1** — wprowadzić interfejsy repozytoriów i DI (odblokowuje testy jednostkowe).
+1. ~~**D2** — przenieść dostęp do słowników za repozytorium/serwis (szybkie, spójne z ADR 0004).~~ **DONE**
+2. ~~**S1** — wydzielić `use-exercises-screen` + moduł sortowania (odciąża „bóg-komponent").~~ **DONE**
+3. **D1** — kontynuować wprowadzanie kontraktów repozytoriów i DI dla pozostałych zależności.
 4. **O1 / O2** — strategie sortowania + jedno źródło typów serii.
 5. **I2 / I1** — zwęzić kontrakty propsów (callbacki zamiast setterów, view-model wiersza).
 6. Pozostałe (**S2/S3/S4, O3, D3/D4, L1**) — adresować przy okazji refaktorów danych funkcji.
