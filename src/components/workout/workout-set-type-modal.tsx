@@ -1,16 +1,10 @@
 import { Modal, Pressable, Text, View } from "react-native";
+import {
+  SET_TYPE_LABELS,
+  SET_TYPE_OPTIONS,
+  type SetType,
+} from "@/src/models/set-type";
 import { localStyles } from "./workout.style";
-
-type SetType = "warmup" | "working" | "drop" | "failure";
-
-const SET_TYPE_OPTIONS: SetType[] = ["warmup", "working", "drop", "failure"];
-
-const SET_TYPE_LABEL: Record<SetType, string> = {
-  warmup: "WarmUp",
-  working: "Normal",
-  drop: "Drop",
-  failure: "Upadek",
-};
 
 type WorkoutSetTypeModalProps = {
   typeSelectTarget: { exerciseId: string; setId: string } | null;
@@ -54,7 +48,7 @@ export default function WorkoutSetTypeModal({
               style={localStyles.typeOptionRow}
             >
               <Text style={localStyles.typeOptionText}>
-                {SET_TYPE_LABEL[typeOption]} ({typeOption})
+                {SET_TYPE_LABELS[typeOption]} ({typeOption})
               </Text>
             </Pressable>
           ))}

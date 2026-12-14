@@ -111,16 +111,16 @@ Nowy klucz sortowania wymaga dodania odpowiadającej mu strategii, bez zmiany
 istniejących komparatorów. Zachowano kierunek sortowania, polskie porównywanie
 nazw i obsługę brakujących danych; zachowanie sprawdzają testy sortowania.
 
-### O2. 🟡 Etykiety/typy serii zduplikowane w wielu miejscach
+### O2. ✅ Etykiety/typy serii zduplikowane w wielu miejscach — DONE
 
-**Lokalizacja:**
-[SET_TYPE_LABEL w app/workout/index.tsx (linie 12–17)](../app/workout/index.tsx#L12-L17)
-oraz [SET_TYPE_LABEL w workout-set-type-modal.tsx (linie 8–13)](../src/components/workout/workout-set-type-modal.tsx#L8-L13).
+**Zrealizowano:** [set-type.ts](../src/models/set-type.ts) jest jednym źródłem
+typu `SetType`, listy dostępnych opcji oraz etykiet. Ekran treningu, modal,
+model `WorkoutSet`, hook `useWorkoutScreen` i wiersz serii importują z niego
+potrzebny element zamiast definiować typy, opcje lub etykiety osobno.
 
-Dodanie nowego typu serii (`SetType`) wymaga zmian w kilku plikach (etykiety,
-opcje, mapowania w hooku). Brak jednego „źródła prawdy".
-
-**Propozycja:** jeden moduł `set-type.ts` z listą typów + etykietami; reszta importuje.
+Zachowano istniejące nazwy i kolejność typów (`warmup`, `working`, `drop`,
+`failure`), etykiety widoczne w aplikacji oraz sposób zapisu serii. Nie zmieniano
+danych treningowych ani pozostałych punktów SOLID.
 
 ### O3. 🟢 Słownik aliasów językowych wbity w moduł logiki
 
@@ -271,7 +271,7 @@ brak abstrakcji `KeyValueStore`/loggera utrudnia podmianę (np. na SQLite) i tes
 1. ~~**D2** — przenieść dostęp do słowników za repozytorium/serwis (szybkie, spójne z ADR 0004).~~ **DONE**
 2. ~~**S1** — wydzielić `use-exercises-screen` + moduł sortowania (odciąża „bóg-komponent").~~ **DONE**
 3. **D1** — kontynuować wprowadzanie kontraktów repozytoriów i DI dla pozostałych zależności.
-4. ~~**O1** — strategie sortowania.~~ **DONE** **O2** — jedno źródło typów serii.
+4. ~~**O1** — strategie sortowania.~~ **DONE** ~~**O2** — jedno źródło typów serii.~~ **DONE**
 5. **I2 / I1** — zwęzić kontrakty propsów (callbacki zamiast setterów, view-model wiersza).
 6. Pozostałe (**S2/S3/S4, O3, D3/D4, L1**) — adresować przy okazji refaktorów danych funkcji.
 

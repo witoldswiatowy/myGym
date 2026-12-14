@@ -5,17 +5,11 @@ import WorkoutSetTypeModal from "@/src/components/workout/workout-set-type-modal
 import WorkoutWeightUnitModal from "@/src/components/workout/workout-weight-unit-modal";
 import { localStyles } from "@/src/components/workout/workout.style";
 import { useWorkoutScreen } from "@/src/hooks/use-workout-screen";
+import { SET_TYPE_LABELS } from "@/src/models/set-type";
 import { WorkoutRepository } from "@/src/repositories/workout.repository";
 import { spacing } from "@/src/theme/spacing";
 import { router, useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
-
-const SET_TYPE_LABEL: Record<string, string> = {
-  warmup: "WarmUp",
-  working: "Normal",
-  drop: "Drop",
-  failure: "Upadek",
-};
 
 export default function WorkoutScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -73,7 +67,7 @@ export default function WorkoutScreen() {
                 <WorkoutSetRow
                   key={set.id}
                   set={set}
-                  typeLabel={SET_TYPE_LABEL[set.type]}
+                  typeLabel={SET_TYPE_LABELS[set.type]}
                   onOpenTypeSelect={() =>
                     setTypeSelectTarget({ exerciseId: ex.id, setId: set.id })
                   } //funkcja przekazana do WorkoutSetRow, która ustawi typeSelectTarget

@@ -1,5 +1,6 @@
 import { TrainingDay } from "@/src/models/TrainingDay";
 import { WorkoutExercise } from "@/src/models/WorkoutExercise";
+import type { SetType } from "@/src/models/set-type";
 import { useEffect, useState } from "react";
 import { WorkoutSet } from "../models/WorkoutSet";
 import { useDebouncedValue } from "./use-debounced-value";
@@ -19,7 +20,7 @@ type SetForm = {
   id: string;
   workoutExerciseId: string;
   index: number;
-  type: "warmup" | "working" | "drop" | "failure";
+  type: SetType;
   weight: string;
   weightUnit: "kg" | "lb";
   reps: string;

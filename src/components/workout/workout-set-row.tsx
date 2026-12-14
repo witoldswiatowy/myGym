@@ -1,13 +1,14 @@
 import { localStyles } from "@/src/components/workout/workout.style";
+import type { SetType } from "@/src/models/set-type";
 import { Checkbox } from "expo-checkbox";
 import { Pressable, Text, TextInput, View } from "react-native";
 
-export type WorkoutSetType = "warmup" | "working" | "drop" | "failure";
+export type WorkoutSetType = SetType;
 export type WorkoutSetWeightUnit = "kg" | "lb";
 
 export type WorkoutSetRowData = {
   id: string;
-  type: WorkoutSetType;
+  type: SetType;
   weight: string;
   weightUnit: WorkoutSetWeightUnit;
   reps: string;

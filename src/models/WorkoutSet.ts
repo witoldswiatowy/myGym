@@ -1,4 +1,6 @@
-export type SetType = "warmup" | "working" | "drop" | "failure";
+import type { SetType } from "./set-type";
+
+export type { SetType } from "./set-type";
 
 //warmup - rozgrzewkowe, lekkie
 //working - docelowe, ciężkie
