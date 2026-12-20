@@ -155,16 +155,17 @@ i typy pochodne (`Pick`/`Omit`) zamiast trzech niezależnych deklaracji.
 
 > Nie zmuszaj klienta do zależności od rzeczy, których nie używa.
 
-### I1. 🟡 `ExerciseTableRow` wymaga kompletu czterech słowników
+### I1. ✅ `ExerciseTableRow` otrzymuje gotowy model wiersza — DONE
 
-**Lokalizacja:** [typ propsów, linie 5–11](../src/components/exercises/exercise-table-row.tsx#L5-L11)
+**Zrealizowano:** [mapper](../src/components/exercises/exercise-table-row.mapper.ts)
+przygotowuje model wiersza z ćwiczenia i potrzebnych słowników.
+[useExercisesScreen](../src/hooks/use-exercises-screen.ts) mapuje ćwiczenia po
+filtrowaniu i sortowaniu, a [ExerciseTableRow](../src/components/exercises/exercise-table-row.tsx)
+otrzymuje gotowe nazwy i kolory zamiast słowników.
 
-Komponent przyjmuje `muscleNameById`, `muscleColorById`, `equipmentNameById`,
-`tagNameById`. Każdy wywołujący musi dostarczyć wszystkie cztery (prop drilling).
-„Gruby" interfejs wejściowy zwiększa sprzężenie z miejscem wywołania.
-
-**Propozycja:** przekazać jeden, gotowy do renderu obiekt wiersza (view-model)
-przygotowany wyżej, zamiast surowych słowników do rozwiązywania w komponencie.
+Zachowano kolejność i wartości wyświetlane dla brakujących danych oraz pustych
+list. Testy mapowania sprawdzają także te przypadki; wyszukiwanie i sortowanie
+pozostają bez zmian.
 
 ### I2. ✅ Modale dostają wąski kontrakt propsów — DONE
 
@@ -274,7 +275,7 @@ brak abstrakcji `KeyValueStore`/loggera utrudnia podmianę (np. na SQLite) i tes
 2. ~~**S1** — wydzielić `use-exercises-screen` + moduł sortowania (odciąża „bóg-komponent").~~ **DONE**
 3. **D1** — kontynuować wprowadzanie kontraktów repozytoriów i DI dla pozostałych zależności.
 4. ~~**O1** — strategie sortowania.~~ **DONE** ~~**O2** — jedno źródło typów serii.~~ **DONE**
-5. **I2 / I1** — zwęzić kontrakty propsów (callbacki zamiast setterów, view-model wiersza).
+5. ~~**I2 / I1** — zwęzić kontrakty propsów (callbacki zamiast setterów, view-model wiersza).~~ **DONE**
 6. Pozostałe (**S2/S3/S4, O3, D3/D4, L1**) — adresować przy okazji refaktorów danych funkcji.
 
 > Uwaga: część punktów to świadomie zaakceptowane kompromisy MVP opisane w ADR.

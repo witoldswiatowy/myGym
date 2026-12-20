@@ -16,8 +16,7 @@ import {
 
 export default function ExercisesScreen() {
   const {
-    exercises,
-    lookups,
+    rows,
     sortKey,
     sortDir,
     searchQuery,
@@ -50,19 +49,13 @@ export default function ExercisesScreen() {
               onSort={handleSort}
             />
             <FlatList
-              data={exercises}
+              data={rows}
               keyExtractor={(item) => item.id}
               ListEmptyComponent={
                 <Text style={localStyles.noResultsText}>No results found</Text>
               }
               renderItem={({ item }) => (
-                <ExerciseTableRow
-                  exercise={item}
-                  muscleNameById={lookups.muscleNameById}
-                  muscleColorById={lookups.muscleColorById}
-                  equipmentNameById={lookups.equipmentNameById}
-                  tagNameById={lookups.tagNameById}
-                />
+                <ExerciseTableRow row={item} />
               )}
             />
           </View>

@@ -1,3 +1,4 @@
+import { mapExerciseToTableRow } from "@/src/components/exercises/exercise-table-row.mapper";
 import { Exercise } from "@/src/models/Exercise";
 import { createExerciseFromFormValues } from "@/src/models/exercise.factory";
 import type { ExerciseFormValues } from "@/src/models/ExerciseFormValues";
@@ -54,6 +55,12 @@ export function useExercisesScreen(repository: ExercisesScreenRepository) {
     [filteredExercises, sortKey, sortDir, lookups],
   );
 
+  const rows = useMemo(
+    () =>
+      sortedExercises.map((exercise) => mapExerciseToTableRow(exercise, lookups)),
+    [sortedExercises, lookups],
+  );
+
   async function handleSaveExercise(values: ExerciseFormValues) {
     const newExercise = createExerciseFromFormValues(values);
 
@@ -69,8 +76,7 @@ export function useExercisesScreen(repository: ExercisesScreenRepository) {
   }
 
   return {
-    exercises: sortedExercises,
-    lookups,
+    rows,
     sortKey,
     sortDir,
     searchQuery,

@@ -1,41 +1,16 @@
-import { Exercise } from "@/src/models/Exercise";
 import { Text, View } from "react-native";
+import type { ExerciseTableRowModel } from "./exercise-table-row.mapper";
 import { localStyles } from "./exercises.style";
 
 type ExerciseTableRowProps = {
-  exercise: Exercise;
-  muscleNameById: Record<string, string>;
-  muscleColorById: Record<string, string>;
-  equipmentNameById: Record<string, string>;
-  tagNameById: Record<string, string>;
+  row: ExerciseTableRowModel;
 };
 
-export default function ExerciseTableRow({
-  exercise,
-  muscleNameById,
-  muscleColorById,
-  equipmentNameById,
-  tagNameById,
-}: ExerciseTableRowProps) {
-  function resolveName(id: string, dictionary: Record<string, string>) {
-    return dictionary[id] ?? `Unknown (${id})`;
-  }
-
-  function resolveMany(ids: string[], dictionary: Record<string, string>) {
-    if (ids.length === 0) {
-      return "-";
-    }
-    return ids.map((id) => resolveName(id, dictionary)).join(", ");
-  }
-
-  function resolveColor(id: string) {
-    return muscleColorById[id] ?? "#F2F4F7";
-  }
-
+export default function ExerciseTableRow({ row }: ExerciseTableRowProps) {
   return (
     <View style={localStyles.row}>
       <Text style={[localStyles.cell, localStyles.colName]}>
-        {exercise.name}
+        {row.name}
       </Text>
       <View
         style={[
@@ -47,11 +22,11 @@ export default function ExerciseTableRow({
         <View
           style={[
             localStyles.muscleBadge,
-            { backgroundColor: resolveColor(exercise.primaryMuscleId) },
+            { backgroundColor: row.primaryMuscle.color },
           ]}
         >
           <Text style={localStyles.muscleBadgeText}>
-            {resolveName(exercise.primaryMuscleId, muscleNameById)}
+            {row.primaryMuscle.name}
           </Text>
         </View>
       </View>
@@ -62,29 +37,29 @@ export default function ExerciseTableRow({
           localStyles.muscleCellWrap,
         ]}
       >
-        {exercise.secondaryMuscleIds.length === 0 ? (
+        {row.secondaryMuscles.length === 0 ? (
           <Text>-</Text>
         ) : (
-          exercise.secondaryMuscleIds.map((muscleId) => (
+          row.secondaryMuscles.map((muscle) => (
             <View
-              key={muscleId}
+              key={muscle.id}
               style={[
                 localStyles.muscleBadge,
-                { backgroundColor: resolveColor(muscleId) },
+                { backgroundColor: muscle.color },
               ]}
             >
               <Text style={localStyles.muscleBadgeText}>
-                {resolveName(muscleId, muscleNameById)}
+                {muscle.name}
               </Text>
             </View>
           ))
         )}
       </View>
       <Text style={[localStyles.cell, localStyles.colEquipment]}>
-        {resolveMany(exercise.equipmentIds, equipmentNameById)}
+        {row.equipment}
       </Text>
       <Text style={[localStyles.cell, localStyles.colTags]}>
-        {resolveMany(exercise.tagIds, tagNameById)}
+        {row.tags}
       </Text>
     </View>
   );
