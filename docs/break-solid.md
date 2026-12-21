@@ -179,13 +179,19 @@ identyfikatorów celu ani setterów stanu rodzica.
 Tło i systemowy przycisk powrotu wywołują `onClose`. Wybór typu serii lub
 jednostki nadal aktualizuje właściwy set i zamyka modal.
 
-### I3. 🟢 Repozytoria jako monolityczne obiekty (read + write razem)
+### I3. 🟢 Repozytoria jako monolityczne obiekty (read + write razem) — odłożone
 
 **Lokalizacja:** [WorkoutRepository](../src/repositories/workout.repository.ts#L39)
 
-Konsument tylko do odczytu (np.
-[HistoryScreen](../app/history/index.tsx#L11) używa wyłącznie `getTrainingDays`)
-„widzi" także metody zapisu/`resetToSeed`. Brak rozdzielenia ról (np. odczyt vs zapis).
+`WorkoutRepository` nadal udostępnia odczyt i zapis jako jeden obiekt. Jednak
+ekran historii korzysta z niego przez wąski kontrakt
+[`HistoryScreenRepository`](../src/hooks/use-history-screen.ts), który wymaga
+wyłącznie `getTrainingDays`; hook nie zależy od metod zapisu.
+
+Rozdzielenie publicznego obiektu repozytorium na osobne interfejsy odczytu i
+zapisu nie daje obecnie wykazanego usprawnienia działania ani testowania ponad
+istniejącym wąskim kontraktem hooka. Punkt pozostaje świadomie odłożony do
+czasu, gdy pojawi się rzeczywisty konsument wymagający osobnego kontraktu.
 
 ---
 

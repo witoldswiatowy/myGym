@@ -57,9 +57,11 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
   `createExerciseFromFormValues` rzeczywiście rozwiązuje opisany problem.
   Jeśli tak, popraw opis i status zamiast ponownie przenosić logikę. Nie zmieniaj
   strategii identyfikatorów ani istniejących danych.
-- [ ] **I3 — zakres kontraktów repozytorium.** Sprawdź, co zapewniają obecne
+- [x] **I3 — zakres kontraktów repozytorium.** Sprawdź, co zapewniają obecne
   wąskie kontrakty hooków, w szczególności historii. Oceń, czy pozostały problem
-  uzasadnia zmianę, czy wystarczy udokumentować świadomy kompromis.
+  uzasadnia zmianę, czy wystarczy udokumentować świadomy kompromis. Punkt
+  odłożony: hook historii zależy tylko od `getTrainingDays`; rozdzielanie
+  publicznego repozytorium read/write nie przynosi obecnie wykazanej korzyści.
 - [ ] **S3 — mapowanie serii.** Rozważ wydzielenie mapowania formularz ↔ domena
   z hooka treningu. Zachowaj obsługę wartości zerowych, pustych pól, wartości
   domyślnych i sposób zapisu; zabezpiecz zachowanie odpowiednimi testami.
@@ -98,4 +100,8 @@ commitów; squash merge nie zachowuje ich osobno.
 - **S4 — zamknięty przez korektę dokumentacji.** Kod już generuje ID w
   `src/models/exercise.factory.ts`; przestarzały opis w `break-solid.md`
   poprawiony na DONE. Brak zmian w zachowaniu aplikacji. Implementacja i plan
-  workflow zostaną zatwierdzone razem w commicie tej iteracji. Review: oczekuje.
+  workflow zatwierdzone w `110d102`. Review: oczekuje.
+- **I3 — świadomie odłożony.** `useHistoryScreen` przyjmuje wyłącznie kontrakt
+  `getTrainingDays`; samo repozytorium pozostaje monolityczne, ale nie ma
+  obecnie uzasadnienia dla dodatkowego podziału. Dokumentacja wskazuje warunek
+  ponownego rozważenia. Zatwierdzono w commicie tej iteracji. Review: oczekuje.
