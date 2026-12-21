@@ -133,4 +133,5 @@ commitów; squash merge nie zachowuje ich osobno.
   błędach odczytu zachowano. Review commita `b28356c` wykrył pominięcie metody
   `getSetsForWorkoutExercise`; metodę przywrócono i dodano test filtrowania oraz
   kolejności. Po poprawce `tsc --noEmit`, Vitest 26/26, ESLint i
-  `git diff --check` przeszły. Commit poprawki i ponowne review: oczekujące.
+  `git diff --check` przeszły. Poprawka w `f42cc81`; ponowne review
+  potwierdziło naprawę bez dalszych uwag.
