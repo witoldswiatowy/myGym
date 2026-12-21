@@ -16,11 +16,11 @@
 
 | Zasada                        | Najważniejsze naruszenie                                                                | Priorytet |
 | ----------------------------- | --------------------------------------------------------------------------------------- | --------- |
-| **S** – Single Responsibility | `ExercisesScreen` jako „bóg-komponent" (dane + słowniki + sort + tworzenie modelu + UI) | 🔴        |
-| **O** – Open/Closed           | Etykiety/typy serii zduplikowane w wielu miejscach                                      | 🟡        |
-| **L** – Liskov Substitution   | Brak hierarchii — zamiast tego zduplikowane, „przypadkiem zgodne" typy serii            | 🟢        |
-| **I** – Interface Segregation | Komponenty dostają „grube" propsy i pełne settery stanu                                 | 🟡        |
-| **D** – Dependency Inversion  | Twarda zależność od konkretnych repozytoriów / `AsyncStorage` / plików `*.data.ts`      | 🔴        |
+| **S** – Single Responsibility | Odpowiedzialności `WorkoutRepository` i hooka treningu                                  | 🟡        |
+| **O** – Open/Closed           | Brak otwartych punktów z tej analizy                                                    | —         |
+| **L** – Liskov Substitution   | Brak hierarchii; wspólne typy serii są wyprowadzane z kontraktów                        | 🟢        |
+| **I** – Interface Segregation | I1/I2 rozwiązane; podział read/write repozytorium odłożony                              | 🟢        |
+| **D** – Dependency Inversion  | Repozytoria korzystają z wstrzykiwanych portów storage i loggera                       | 🟢        |
 
 ---
 
@@ -222,16 +222,15 @@ wykonuje [WorkoutDetailsService](../src/services/workout-details.service.ts),
 który otrzymuje oba źródła danych przez wąskie kontrakty. Test serwisu używa
 atrap i sprawdza także przypadek brakującej nazwy ćwiczenia.
 
-### D4. 🟡 Twarda zależność od `AsyncStorage` i `console`
+### D4. ✅ Bezpośrednia zależność repozytoriów od storage i logowania — DONE
 
-**Lokalizacja:**
-[exercise.repository.ts](../src/repositories/exercise.repository.ts#L3),
-[workout.repository.ts](../src/repositories/workout.repository.ts#L10)
+Repozytoria przyjmują `KeyValueStore` i `RepositoryLogger` w fabrykach.
+Domyślna implementacja używa adaptera
+[AsyncStorage](../src/storage/async-storage-key-value-store.ts) oraz `console`;
+testy mogą przekazać atrapę storage i loggera.
 
-Repozytoria bezpośrednio wołają `AsyncStorage` oraz `console.error/console.log`.
-Mechanizm trwałości jest dobrze ukryty przed resztą aplikacji (plus), ale wewnątrz
-brak abstrakcji `KeyValueStore`/loggera utrudnia podmianę (np. na SQLite) i testy.
-**Propozycja:** cienki interfejs storage + wstrzykiwany logger.
+Zachowano klucze, seedowanie i dotychczasowe zachowanie błędów odczytu oraz
+zapisu. Testy repozytoriów weryfikują seedowanie, fallback i logowanie błędu.
 
 ---
 
@@ -247,14 +246,16 @@ brak abstrakcji `KeyValueStore`/loggera utrudnia podmianę (np. na SQLite) i tes
 - **`useDebouncedValue`** to mały, jednoodpowiedzialnościowy, reużywalny hook —
   wzorcowy przykład SRP.
 
-## Rekomendowana kolejność działań
+## Wynik przeglądu punktów
 
-1. ~~**D2** — przenieść dostęp do słowników za repozytorium/serwis (szybkie, spójne z ADR 0004).~~ **DONE**
-2. ~~**S1** — wydzielić `use-exercises-screen` + moduł sortowania (odciąża „bóg-komponent").~~ **DONE**
-3. **D1** — kontynuować wprowadzanie kontraktów repozytoriów i DI dla pozostałych zależności.
-4. ~~**O1** — strategie sortowania.~~ **DONE** ~~**O2** — jedno źródło typów serii.~~ **DONE**
-5. ~~**I2 / I1** — zwęzić kontrakty propsów (callbacki zamiast setterów, view-model wiersza).~~ **DONE**
-6. Pozostałe (**S2/S3/S4, O3, D3/D4, L1**) — adresować przy okazji refaktorów danych funkcji.
+- **Zrealizowane:** S1, S3, S4, O1, O2, O3, L1, I1, I2, D2, D3, D4.
+- **Rozwiązane z zachowaniem świadomego kompromisu:** S2 — łączenie danych
+  ekranu przeniesione do serwisu; lokalne filtrowanie i sortowanie pozostają
+  przy AsyncStorage do czasu użycia storage z mechanizmem zapytań.
+- **Świadomie odłożone:** I3 — obecny wąski kontrakt historii wystarcza, a
+  osobny podział read/write repozytorium nie ma wykazanego odbiorcy.
+- **Świadoma granica architektury:** D1 — ekrany są composition root, a hooki
+  przyjmują wąskie kontrakty. Dodatkowy DI container/Context nie jest potrzebny.
 
 > Uwaga: część punktów to świadomie zaakceptowane kompromisy MVP opisane w ADR.
 > Przed większym refaktorem warto zaktualizować/rozszerzyć odpowiednie ADR.

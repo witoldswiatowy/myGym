@@ -82,10 +82,9 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
 - [x] **D1 — miejsca składania zależności.** Ekrany są composition root:
   wybierają implementacje i przekazują je hookom przez wąskie kontrakty.
   Pozostawiono ten prosty układ; Context/kontener DI nie ma obecnie uzasadnienia.
-- [ ] **D4 — trwałość i logowanie.** Oceń potrzebę dodatkowych kontraktów
-  storage i loggera. Zachowaj klucze, dane, seedowanie i obecny sposób
-  obsługi błędów; jeśli rozwiązanie wymaga zmiany tych zachowań, odłóż punkt
-  i opisz, dlaczego dalsza decyzja powinna poczekać na przegląd.
+- [x] **D4 — trwałość i logowanie.** Repozytoria przyjmują `KeyValueStore` i
+  `RepositoryLogger`; domyślny adapter to AsyncStorage. Testy pokrywają
+  seedowanie i dotychczasowy fallback/logowanie przy błędzie odczytu.
 
 ## Zakończenie
 
@@ -101,11 +100,12 @@ commitów; squash merge nie zachowuje ich osobno.
 - **S4 — zamknięty przez korektę dokumentacji.** Kod już generuje ID w
   `src/models/exercise.factory.ts`; przestarzały opis w `break-solid.md`
   poprawiony na DONE. Brak zmian w zachowaniu aplikacji. Implementacja i plan
-  workflow zatwierdzone w `110d102`. Review: oczekuje.
+  workflow zatwierdzone w `110d102`. Review agenta nie był dostępny; weryfikacja
+  kodu potwierdza opis.
 - **I3 — świadomie odłożony.** `useHistoryScreen` przyjmuje wyłącznie kontrakt
   `getTrainingDays`; samo repozytorium pozostaje monolityczne, ale nie ma
   obecnie uzasadnienia dla dodatkowego podziału. Dokumentacja wskazuje warunek
-  ponownego rozważenia. Zatwierdzono w commicie tej iteracji. Review: oczekuje.
+  ponownego rozważenia. Commit `74360dd`; review bez istotnych uwag.
 - **S3 — wykonany.** Mapowanie formularza serii przeniesione do
   `src/hooks/workout-set-form.mapper.ts`. `tsc --noEmit` przeszedł, a Vitest
   przeszedł 18/18 testów. Commit implementacji: `2bc6312`. Review zwrócił uwagę
@@ -126,4 +126,9 @@ commitów; squash merge nie zachowuje ich osobno.
   kompromisem opisanym w ADR 0004. Commit `a3e4f79`; review bez istotnych uwag.
 - **D1 — świadomie zamknięty na obecnym poziomie.** Ekrany składają zależności;
   hooki używają wąskich kontraktów. ADR 0004 i `break-solid.md` opisują ten
-  wybór. Nie zmieniano kodu. Commit dokumentacji i review: oczekujące.
+  wybór. Nie zmieniano kodu. Commit `708eb40`; review bez istotnych uwag.
+- **D4 — implementacja i walidacja zakończone.** Repozytoria przyjmują
+  wstrzykiwany `KeyValueStore` i `RepositoryLogger`; domyślnie używają
+  AsyncStorage i `console`. Klucze, seedowanie oraz fallback/logowanie przy
+  błędach odczytu zachowano. `tsc --noEmit`, Vitest 25/25, ESLint i
+  `git diff --check` przeszły. Commit i review: oczekujące.

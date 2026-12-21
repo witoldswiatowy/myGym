@@ -1,44 +1,58 @@
-import { EXERCISES } from "@/src/data/exercises.data";
+import { EXERCISES } from "../data/exercises.data";
 import { Exercise } from "@/src/models/Exercise";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { asyncStorageKeyValueStore } from "../storage/async-storage-key-value-store";
+import type {
+  KeyValueStore,
+  RepositoryLogger,
+} from "../storage/key-value-store";
 
 const STORAGE_KEY = "exercises.v1";
 
-export const ExerciseRepository = {
-  async getAll(): Promise<Exercise[]> {
-    try {
-      const stored = await AsyncStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        return JSON.parse(stored);
+export function createExerciseRepository(
+  storage: KeyValueStore,
+  logger: RepositoryLogger,
+) {
+  return {
+    async getAll(): Promise<Exercise[]> {
+      try {
+        const stored = await storage.getItem(STORAGE_KEY);
+        if (stored) {
+          return JSON.parse(stored);
+        }
+        await storage.setItem(STORAGE_KEY, JSON.stringify(EXERCISES));
+        return EXERCISES;
+      } catch (error) {
+        logger.error("Error reading exercises from AsyncStorage:", error);
+        return EXERCISES;
       }
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(EXERCISES));
-      return EXERCISES;
-    } catch (error) {
-      console.error("Error reading exercises from AsyncStorage:", error);
-      return EXERCISES;
-    }
-  },
+    },
 
-  async add(exercise: Exercise): Promise<void> {
-    try {
-      const currentExercises = await this.getAll();
-      const updatedExercises = [...currentExercises, exercise];
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedExercises));
-      console.log("Exercise added to AsyncStorage:", exercise);
-    } catch (error) {
-      console.error("Error adding exercise to AsyncStorage:", error);
-      //return Promise.reject(error) to to samo co throw error; ale bardziej idiomatyczne dla async functions
-      throw error;
-    }
-  },
+    async add(exercise: Exercise): Promise<void> {
+      try {
+        const currentExercises = await this.getAll();
+        const updatedExercises = [...currentExercises, exercise];
+        await storage.setItem(STORAGE_KEY, JSON.stringify(updatedExercises));
+        logger.log("Exercise added to AsyncStorage:", exercise);
+      } catch (error) {
+        logger.error("Error adding exercise to AsyncStorage:", error);
+        //return Promise.reject(error) to to samo co throw error; ale bardziej idiomatyczne dla async functions
+        throw error;
+      }
+    },
 
-  async resetToSeed(): Promise<void> {
-    try {
-      await AsyncStorage.removeItem(STORAGE_KEY);
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(EXERCISES));
-    } catch (error) {
-      console.error("Error resetting exercises:", error);
-      throw error;
-    }
-  },
-};
+    async resetToSeed(): Promise<void> {
+      try {
+        await storage.removeItem(STORAGE_KEY);
+        await storage.setItem(STORAGE_KEY, JSON.stringify(EXERCISES));
+      } catch (error) {
+        logger.error("Error resetting exercises:", error);
+        throw error;
+      }
+    },
+  };
+}
+
+export const ExerciseRepository = createExerciseRepository(
+  asyncStorageKeyValueStore,
+  console,
+);

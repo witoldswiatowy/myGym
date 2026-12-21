@@ -32,6 +32,9 @@ Zasady:
 
 - UI i custom hooki **nie wołają AsyncStorage bezpośrednio** — korzystają wyłącznie
   z repozytoriów.
+- Repozytoria zależą od kontraktu `KeyValueStore` i `RepositoryLogger`;
+  domyślne obiekty używają adaptera AsyncStorage i `console`. Fabryki przyjmują
+  te zależności, co umożliwia ich zastępowanie w testach.
 - Ekrany składają zależności: wybierają konkretne repozytoria i przekazują je
   hookom przez wąskie kontrakty. Nie wprowadzamy globalnego kontenera DI, dopóki
   nie pojawi się potrzeba współdzielenia lub podmiany implementacji w wielu
@@ -55,7 +58,6 @@ Zasady:
   `index`) — to mieszanie odpowiedzialności „dostęp do danych” z „logiką zapytań”,
   wynikające z braku zapytań w AsyncStorage. Pozostaje to świadomym kompromisem
   do czasu użycia storage z mechanizmem zapytań.
-- Repozytoria są **statycznymi obiektami**. Hooki przyjmują jednak wąskie
-  kontrakty, więc ich zachowanie można testować z atrapami bez kontenera DI.
-  Fabryki repozytoriów lub globalny provider należy rozważyć, gdy pojawi się
-  potrzeba testowania trwałości albo podmiany źródła danych na poziomie aplikacji.
+- Aplikacja używa domyślnych obiektów repozytoriów, utworzonych przez fabryki.
+  Globalny provider nadal nie jest potrzebny; ekrany przekazują repozytoria
+  hookom przez wąskie kontrakty.
