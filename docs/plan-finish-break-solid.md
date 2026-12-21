@@ -1,0 +1,94 @@
+# Plan pracy nad break-solid
+
+## Cel i zakres
+
+Przeanalizować wszystkie pozostałe lub częściowo otwarte punkty
+[break-solid.md](break-solid.md), zachowując działanie aplikacji oraz możliwość
+przeglądu małych zmian. Punkt może zostać rozwiązany kodem, uznany za już
+zrealizowany albo świadomie odłożony z uzasadnieniem. Nie wprowadzamy
+abstrakcji wyłącznie po to, aby oznaczyć punkt jako zakończony.
+
+Punkt wyjścia: branch `fix-solid`, commit `236f418`. W dokumencie jest 15
+punktów: 6 oznaczonych jako zakończone i 9 do ponownej weryfikacji. Ich liczba
+nie oznacza koniecznie dziewięciu refaktorów ani dziewięciu iteracji.
+
+## Zasady pętli
+
+Po akceptacji tego planu przez użytkownika:
+
+1. Sprawdź bieżący stan kodu i drzewa Git. Wybierz niewielki zakres z poniższej
+   listy; zapisz krótki prompt, cel i kryteria akceptacji dla danej iteracji.
+   Nie zakładaj, że stary opis w dokumencie nadal odpowiada kodowi.
+2. Wprowadź tylko uzgodniony zakres i związane z nim testy oraz dokumentację.
+   Zachowaj UX, istniejące dane i format zapisu. Nie zmieniaj zależności,
+   migracji danych ani zachowania aplikacji bez odrębnej decyzji użytkownika.
+3. Uruchom adekwatną, możliwie małą walidację, w tym kontrolę typów i testy
+   obejmujące zmianę. Dla refaktorów wrażliwych na dane uwzględnij testy
+   zachowania istniejącego kodu. Polecenia uruchamiaj osobno; nie uruchamiaj
+   `npm`, `npx`, `yarn` ani `nx`. Jeśli potrzebne narzędzia są niedostępne,
+   opisz ograniczenie i poproś użytkownika o decyzję.
+4. Sprawdź zakres zmian i utwórz commit implementacji. Nie dodawaj cudzych lub
+   niezwiązanych zmian. Nazwy commitów dopasuj do dotychczasowego stylu `step_...`.
+5. Zleć niezależny code review osobnemu subagentowi, wskazując dokładny commit
+   lub zakres commitów oraz kryteria akceptacji. Osobny kontekst nie gwarantuje
+   innego modelu. Jeśli review nie jest dostępne, zatrzymaj się.
+6. Zweryfikuj uwagi recenzenta. Popraw uzasadnione problemy, ponów właściwą
+   walidację i utwórz osobny commit poprawek. Po istotnych poprawkach ponów
+   review zmienionego zakresu; powtarzaj do rozstrzygnięcia istotnych uwag.
+   Jeśli poprawek nie ma, nie twórz pustego commita.
+7. Zapisz krótki wynik iteracji w tym planie: punkty, commity, walidację,
+   wynik review i ewentualne ograniczenia. Zaktualizuj opis punktów w
+   `break-solid.md` zgodnie z rzeczywistym stanem.
+
+Przy istotnej decyzji architektonicznej, konflikcie z ADR, regresji, niemożliwej
+walidacji, nierozstrzygniętej uwadze review lub nieoczekiwanych zmianach
+kolidujących z pracą zatrzymaj się i zapytaj użytkownika. Nie wykonuj push,
+merge ani usuwania branchy. Nie zmieniaj historii istniejących commitów.
+
+## Kolejka punktów do weryfikacji
+
+Kolejność jest wstępna. Kolejne małe prompty powstają na początku iteracji,
+na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
+
+- [ ] **S4 — identyfikator ćwiczenia.** Sprawdź, czy
+  `createExerciseFromFormValues` rzeczywiście rozwiązuje opisany problem.
+  Jeśli tak, popraw opis i status zamiast ponownie przenosić logikę. Nie zmieniaj
+  strategii identyfikatorów ani istniejących danych bez osobnej decyzji.
+- [ ] **I3 — zakres kontraktów repozytorium.** Sprawdź, co zapewniają obecne
+  wąskie kontrakty hooków, w szczególności historii. Oceń, czy pozostały problem
+  uzasadnia zmianę, czy wystarczy udokumentować świadomy kompromis.
+- [ ] **S3 — mapowanie serii.** Rozważ wydzielenie mapowania formularz ↔ domena
+  z hooka treningu. Zachowaj obsługę wartości zerowych, pustych pól, wartości
+  domyślnych i sposób zapisu; zabezpiecz zachowanie odpowiednimi testami.
+- [ ] **L1 — typy serii.** Po sprawdzeniu S3 porównaj rzeczywiste kontrakty
+  modelu, formularza i wiersza. Współdziel typy tylko tam, gdzie reprezentują
+  ten sam kontrakt; nie twórz hierarchii wyłącznie dla zasady.
+- [ ] **O3 — aliasy wyszukiwania.** Oceń wydzielenie danych aliasów z logiki.
+  Zachowaj wyszukiwanie i obecne aliasy; wstrzykiwanie konfiguracji wprowadzaj
+  tylko, jeśli jest uzasadnione.
+- [ ] **S2 — odpowiedzialności repozytorium treningu.** Przeanalizuj
+  agregowanie danych oddzielnie od filtrowania i sortowania, które są
+  kompromisem opisanym w ADR 0004. Większą zmianę podziel na małe kroki i przed
+  zmianą decyzji architektonicznej uzgodnij ją z użytkownikiem.
+- [ ] **D3 — zależność między repozytoriami.** Rozpatrz łącznie z wynikami S2,
+  ale nie zakładaj z góry dodatkowej warstwy. Zachowaj działanie szczegółów
+  treningu i obsługę brakujących nazw.
+- [ ] **D1 — miejsca składania zależności.** Oceń pozostały wybór konkretnych
+  implementacji w ekranach. Uzasadnij ewentualną dalszą zmianę; nie dodawaj
+  Contextu ani kontenera DI tylko po to, by usunąć importy.
+- [ ] **D4 — trwałość i logowanie.** Oceń potrzebę dodatkowych kontraktów
+  storage i loggera. Zachowaj klucze, dane, seedowanie i obecny sposób
+  obsługi błędów; przed zmianą tych zachowań uzgodnij decyzję z użytkownikiem.
+
+## Zakończenie
+
+Po rozpatrzeniu wszystkich punktów sprawdź końcową walidację, stan dokumentacji
+i niezależny przegląd. Zgłoś użytkownikowi ograniczenia, w tym brak testów na
+urządzeniu, jeśli nie zostały wykonane. Następnie usuń ten plik w ostatnim
+commicie brancha, tak aby historia zawierała plan, ale końcowe drzewo go nie
+zawierało. Plan pozostanie widoczny w historii tylko przy zachowaniu tych
+commitów; squash merge nie zachowuje ich osobno.
+
+## Wyniki iteracji
+
+Brak — plan oczekuje na przegląd użytkownika.
