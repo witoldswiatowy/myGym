@@ -131,19 +131,16 @@ Rozszerzenie wyszukiwania o kolejne synonimy/języki wymaga edycji kodu funkcji.
 
 > Podtyp musi być w pełni zastępowalny za typ bazowy.
 
-### L1. 🟢 Brak hierarchii — ryzyko „przypadkowej zgodności" typów
+### L1. ✅ Niezależne kształty danych serii — DONE
 
-W projekcie nie ma dziedziczenia klas ani implementacji wspólnych interfejsów,
-więc klasyczne naruszenie LSP **nie występuje**. Warto jednak odnotować ryzyko:
-kształt pojedynczej serii jest zdefiniowany **niezależnie** w trzech miejscach —
-[`WorkoutSet`](../src/models/WorkoutSet.ts),
-[`SetForm` w use-workout-screen.ts](../src/hooks/use-workout-screen.ts#L9-L19) oraz
-[`WorkoutSetRowData` w workout-set-row.tsx](../src/components/workout/workout-set-row.tsx#L8-L15).
+Klasyczne naruszenie Liskov nie występowało w projekcie. Ryzykiem były natomiast
+niezależne deklaracje pól wspólnych dla modelu domenowego, formularza i wiersza.
 
-Dzięki strukturalnemu typowaniu TS „pasują do siebie" przez przypadek, a nie przez
-wspólny kontrakt. Rozjazd jednej definicji złamie zastępowalność **po cichu**
-(bez błędu kompilacji w oczywistym miejscu). **Propozycja:** wspólny typ bazowy
-i typy pochodne (`Pick`/`Omit`) zamiast trzech niezależnych deklaracji.
+**Zrealizowano:** [WorkoutSetForm](../src/models/workout-set-form.ts) wyprowadza
+wspólne pola z modelu `WorkoutSet` przez `Pick`, a pola edytowane w formularzu
+zachowują tekstową reprezentację. `WorkoutSetRowData` używa `Pick` z typu
+formularza, więc wiersz nie definiuje ponownie typów tych samych pól. Kompilator
+wykryje rozbieżności wspólnych kontraktów.
 
 ---
 

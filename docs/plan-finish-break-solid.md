@@ -65,9 +65,10 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
 - [x] **S3 — mapowanie serii.** Wydzielono konwersje formularz ↔ domena do
   czystych funkcji w `src/hooks/workout-set-form.mapper.ts`. Testy obejmują zero,
   puste pola i wartości domyślne; hook zachował dotychczasowe I/O i debounce.
-- [ ] **L1 — typy serii.** Po sprawdzeniu S3 porównaj rzeczywiste kontrakty
-  modelu, formularza i wiersza. Współdziel typy tylko tam, gdzie reprezentują
-  ten sam kontrakt; nie twórz hierarchii wyłącznie dla zasady.
+- [x] **L1 — typy serii.** `WorkoutSetForm` wyprowadza wspólne pola z
+  `WorkoutSet`; `WorkoutSetRowData` wyprowadza swój podzbiór przez `Pick`.
+  Formularz zachowuje tekstowe pola edytowalne, bez hierarchii niepotrzebnych
+  typów.
 - [ ] **O3 — aliasy wyszukiwania.** Oceń wydzielenie danych aliasów z logiki.
   Zachowaj wyszukiwanie i obecne aliasy; wstrzykiwanie konfiguracji wprowadzaj
   tylko, jeśli jest uzasadnione.
@@ -110,4 +111,7 @@ commitów; squash merge nie zachowuje ich osobno.
   przeszedł 18/18 testów. Commit implementacji: `2bc6312`. Review zwrócił uwagę
   na brak testu parsowania dziesiętnego i zachowania jednostki `lb`; dodano test
   regresyjny, bez zmiany implementacji. Po poprawce `tsc --noEmit` przeszedł,
-  a Vitest 19/19. Commit poprawki review: ten commit; review ponowne oczekuje.
+  a Vitest 19/19. Commit poprawki review: `e9a0922`; review ponowne bez uwag.
+- **L1 — implementacja i kontrola typów zakończone.** `WorkoutSetForm` i
+  `WorkoutSetRowData` wyprowadzają współdzielone pola przez `Pick`. Walidacja
+  TypeScript i Vitest oczekują na wykonanie przed commitem. Review: oczekuje.

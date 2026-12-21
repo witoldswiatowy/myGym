@@ -1,16 +1,5 @@
 import type { WorkoutSet } from "@/src/models/WorkoutSet";
-import type { SetType } from "@/src/models/set-type";
-
-export type WorkoutSetForm = {
-  id: string;
-  workoutExerciseId: string;
-  index: number;
-  type: SetType;
-  weight: string;
-  weightUnit: "kg" | "lb";
-  reps: string;
-  done: boolean;
-};
+import type { WorkoutSetForm } from "@/src/models/workout-set-form";
 
 export function mapWorkoutSetToForm(set: WorkoutSet): WorkoutSetForm {
   return {

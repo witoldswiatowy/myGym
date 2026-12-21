@@ -5,7 +5,7 @@ import {
   mapWorkoutSetFormToModel,
   mapWorkoutSetToForm,
 } from "./workout-set-form.mapper";
-import type { WorkoutSetForm } from "./workout-set-form.mapper";
+import type { WorkoutSetForm } from "@/src/models/workout-set-form";
 import { useEffect, useState } from "react";
 import { WorkoutSet } from "../models/WorkoutSet";
 import { useDebouncedValue } from "./use-debounced-value";
