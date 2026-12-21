@@ -118,4 +118,6 @@ commitów; squash merge nie zachowuje ich osobno.
   i Vitest przeszły; commit `4142937`. Review bez istotnych uwag.
 - **O3 — implementacja i testy zakończone.** Aliasów dostarcza konfiguracja
   `EXERCISE_SEARCH_ALIASES` w `FilterOptions`; dołączono test wstrzykniętego
-  słownika. Walidacja i commit: oczekujące. Review: oczekuje.
+  słownika. `tsc --noEmit` przeszedł, a Vitest 20/20. Commit implementacji:
+  `c69e436`. Review potwierdził zachowanie wyszukiwania; poprawiono jego uwagę
+  o nieaktualnym statusie w planie w kolejnym commicie.
