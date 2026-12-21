@@ -130,5 +130,7 @@ commitów; squash merge nie zachowuje ich osobno.
 - **D4 — implementacja i walidacja zakończone.** Repozytoria przyjmują
   wstrzykiwany `KeyValueStore` i `RepositoryLogger`; domyślnie używają
   AsyncStorage i `console`. Klucze, seedowanie oraz fallback/logowanie przy
-  błędach odczytu zachowano. `tsc --noEmit`, Vitest 25/25, ESLint i
-  `git diff --check` przeszły. Commit i review: oczekujące.
+  błędach odczytu zachowano. Review commita `b28356c` wykrył pominięcie metody
+  `getSetsForWorkoutExercise`; metodę przywrócono i dodano test filtrowania oraz
+  kolejności. Po poprawce `tsc --noEmit`, Vitest 26/26, ESLint i
+  `git diff --check` przeszły. Commit poprawki i ponowne review: oczekujące.

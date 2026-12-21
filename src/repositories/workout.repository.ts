@@ -59,6 +59,18 @@ export function createWorkoutRepository(
         .sort((a, b) => a.order - b.order);
     },
 
+    async getSetsForWorkoutExercise(
+      workoutExerciseId: string,
+    ): Promise<WorkoutSet[]> {
+      const sets = await getOrSeed(
+        STORAGE_KEYS.workoutSets,
+        SAMPLE_WORKOUT_SETS,
+      );
+      return sets
+        .filter((set) => set.workoutExerciseId === workoutExerciseId)
+        .sort((a, b) => a.index - b.index);
+    },
+
     async updateSet(updatedSet: WorkoutSet): Promise<void> {
       const sets = await getOrSeed(STORAGE_KEYS.workoutSets, SAMPLE_WORKOUT_SETS);
       const updated = sets.map((s) =>

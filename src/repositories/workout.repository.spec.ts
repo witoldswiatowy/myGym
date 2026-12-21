@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { SAMPLE_TRAINING_DAYS } from "../data/training-days.data";
 import type { KeyValueStore, RepositoryLogger } from "../storage/key-value-store";
+import type { WorkoutSet } from "@/src/models/WorkoutSet";
 import { createWorkoutRepository } from "./workout.repository";
 
 function createMemoryStorage(): {
@@ -64,5 +65,45 @@ describe("createWorkoutRepository", () => {
       SAMPLE_TRAINING_DAYS,
     );
     expect(logger.error).toHaveBeenCalledWith("Error reading key training-days.v1:", error);
+  });
+
+  it("filters sets by workout exercise and returns them in index order", async () => {
+    const { storage, values } = createMemoryStorage();
+    const sets: WorkoutSet[] = [
+      {
+        id: "later",
+        workoutExerciseId: "exercise-1",
+        index: 2,
+        type: "working",
+        done: false,
+      },
+      {
+        id: "other",
+        workoutExerciseId: "exercise-2",
+        index: 0,
+        type: "working",
+        done: false,
+      },
+      {
+        id: "first",
+        workoutExerciseId: "exercise-1",
+        index: 0,
+        type: "warmup",
+        done: false,
+      },
+      {
+        id: "middle",
+        workoutExerciseId: "exercise-1",
+        index: 1,
+        type: "working",
+        done: false,
+      },
+    ];
+    values.set("workout-sets.v1", JSON.stringify(sets));
+    const repository = createWorkoutRepository(storage, createLogger());
+
+    await expect(
+      repository.getSetsForWorkoutExercise("exercise-1"),
+    ).resolves.toEqual([sets[2], sets[3], sets[0]]);
   });
 });
