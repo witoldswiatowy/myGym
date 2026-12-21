@@ -73,4 +73,22 @@ describe("workout set form mapper", () => {
       reps: 0,
     });
   });
+
+  it("preserves pounds and the existing decimal parsing behavior", () => {
+    expect(
+      mapWorkoutSetFormToModel({
+        ...createEmptyWorkoutSetForm("exercise-1", 1),
+        weight: "12.5",
+        weightUnit: "lb",
+        reps: "8.9",
+      }),
+    ).toEqual({
+      ...set,
+      id: "new-exercise-1-1",
+      index: 1,
+      weight: 12.5,
+      weightUnit: "lb",
+      reps: 8,
+    });
+  });
 });

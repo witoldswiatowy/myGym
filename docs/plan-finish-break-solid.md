@@ -107,5 +107,7 @@ commitów; squash merge nie zachowuje ich osobno.
   ponownego rozważenia. Zatwierdzono w commicie tej iteracji. Review: oczekuje.
 - **S3 — wykonany.** Mapowanie formularza serii przeniesione do
   `src/hooks/workout-set-form.mapper.ts`. `tsc --noEmit` przeszedł, a Vitest
-  przeszedł 18/18 testów. Kod, testy i dokumentacja zatwierdzone w commicie tej
-  iteracji. Review: oczekuje.
+  przeszedł 18/18 testów. Commit implementacji: `2bc6312`. Review zwrócił uwagę
+  na brak testu parsowania dziesiętnego i zachowania jednostki `lb`; dodano test
+  regresyjny, bez zmiany implementacji. Po poprawce `tsc --noEmit` przeszedł,
+  a Vitest 19/19. Commit poprawki review: ten commit; review ponowne oczekuje.
