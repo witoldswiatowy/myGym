@@ -14,19 +14,20 @@ nie oznacza koniecznie dziewięciu refaktorów ani dziewięciu iteracji.
 
 ## Zasady pętli
 
-Po akceptacji tego planu przez użytkownika:
+Po wyraźnym poleceniu użytkownika rozpoczęcia pętli:
 
 1. Sprawdź bieżący stan kodu i drzewa Git. Wybierz niewielki zakres z poniższej
    listy; zapisz krótki prompt, cel i kryteria akceptacji dla danej iteracji.
    Nie zakładaj, że stary opis w dokumencie nadal odpowiada kodowi.
-2. Wprowadź tylko uzgodniony zakres i związane z nim testy oraz dokumentację.
+2. Wprowadź tylko wybrany, ograniczony zakres i związane z nim testy oraz dokumentację.
    Zachowaj UX, istniejące dane i format zapisu. Nie zmieniaj zależności,
    migracji danych ani zachowania aplikacji bez odrębnej decyzji użytkownika.
 3. Uruchom adekwatną, możliwie małą walidację, w tym kontrolę typów i testy
    obejmujące zmianę. Dla refaktorów wrażliwych na dane uwzględnij testy
    zachowania istniejącego kodu. Polecenia uruchamiaj osobno; nie uruchamiaj
    `npm`, `npx`, `yarn` ani `nx`. Jeśli potrzebne narzędzia są niedostępne,
-   opisz ograniczenie i poproś użytkownika o decyzję.
+   odnotuj ograniczenie i wykonaj bezpieczne alternatywne kontrole, jeśli są
+   dostępne.
 4. Sprawdź zakres zmian i utwórz commit implementacji. Nie dodawaj cudzych lub
    niezwiązanych zmian. Nazwy commitów dopasuj do dotychczasowego stylu `step_...`.
 5. Zleć niezależny code review osobnemu subagentowi, wskazując dokładny commit
@@ -40,20 +41,22 @@ Po akceptacji tego planu przez użytkownika:
    wynik review i ewentualne ograniczenia. Zaktualizuj opis punktów w
    `break-solid.md` zgodnie z rzeczywistym stanem.
 
-Przy istotnej decyzji architektonicznej, konflikcie z ADR, regresji, niemożliwej
-walidacji, nierozstrzygniętej uwadze review lub nieoczekiwanych zmianach
-kolidujących z pracą zatrzymaj się i zapytaj użytkownika. Nie wykonuj push,
-merge ani usuwania branchy. Nie zmieniaj historii istniejących commitów.
+Przy istotnej decyzji architektonicznej, konflikcie z ADR, ryzyku regresji,
+niemożliwej walidacji lub nierozstrzygniętej uwadze review wybierz
+najbezpieczniejszą opcję: odłóż dany punkt, zapisz uzasadnienie i kontynuuj
+pozostałe niezależne kroki. Nie wprowadzaj zmian danych ani nie podejmuj
+destrukcyjnych działań. Nie wykonuj push, merge ani usuwania branchy.
+Nie zmieniaj historii istniejących commitów.
 
 ## Kolejka punktów do weryfikacji
 
 Kolejność jest wstępna. Kolejne małe prompty powstają na początku iteracji,
 na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
 
-- [ ] **S4 — identyfikator ćwiczenia.** Sprawdź, czy
+- [x] **S4 — identyfikator ćwiczenia.** Sprawdź, czy
   `createExerciseFromFormValues` rzeczywiście rozwiązuje opisany problem.
   Jeśli tak, popraw opis i status zamiast ponownie przenosić logikę. Nie zmieniaj
-  strategii identyfikatorów ani istniejących danych bez osobnej decyzji.
+  strategii identyfikatorów ani istniejących danych.
 - [ ] **I3 — zakres kontraktów repozytorium.** Sprawdź, co zapewniają obecne
   wąskie kontrakty hooków, w szczególności historii. Oceń, czy pozostały problem
   uzasadnia zmianę, czy wystarczy udokumentować świadomy kompromis.
@@ -68,8 +71,8 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
   tylko, jeśli jest uzasadnione.
 - [ ] **S2 — odpowiedzialności repozytorium treningu.** Przeanalizuj
   agregowanie danych oddzielnie od filtrowania i sortowania, które są
-  kompromisem opisanym w ADR 0004. Większą zmianę podziel na małe kroki i przed
-  zmianą decyzji architektonicznej uzgodnij ją z użytkownikiem.
+  kompromisem opisanym w ADR 0004. Większą lub ryzykowną zmianę odłóż z
+  uzasadnieniem zamiast podejmować ją bez przeglądu użytkownika.
 - [ ] **D3 — zależność między repozytoriami.** Rozpatrz łącznie z wynikami S2,
   ale nie zakładaj z góry dodatkowej warstwy. Zachowaj działanie szczegółów
   treningu i obsługę brakujących nazw.
@@ -78,7 +81,8 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
   Contextu ani kontenera DI tylko po to, by usunąć importy.
 - [ ] **D4 — trwałość i logowanie.** Oceń potrzebę dodatkowych kontraktów
   storage i loggera. Zachowaj klucze, dane, seedowanie i obecny sposób
-  obsługi błędów; przed zmianą tych zachowań uzgodnij decyzję z użytkownikiem.
+  obsługi błędów; jeśli rozwiązanie wymaga zmiany tych zachowań, odłóż punkt
+  i opisz, dlaczego dalsza decyzja powinna poczekać na przegląd.
 
 ## Zakończenie
 
@@ -91,4 +95,7 @@ commitów; squash merge nie zachowuje ich osobno.
 
 ## Wyniki iteracji
 
-Brak — plan oczekuje na przegląd użytkownika.
+- **S4 — zamknięty przez korektę dokumentacji.** Kod już generuje ID w
+  `src/models/exercise.factory.ts`; przestarzały opis w `break-solid.md`
+  poprawiony na DONE. Brak zmian w zachowaniu aplikacji. Implementacja i plan
+  workflow zostaną zatwierdzone razem w commicie tej iteracji. Review: oczekuje.

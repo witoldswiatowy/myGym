@@ -88,13 +88,11 @@ oraz zapis z debounce.
 **Propozycja:** wyciągnąć mapowanie do `set-form.mapper.ts` (czyste funkcje,
 łatwe do testów); hook orkiestruje stan i I/O.
 
-### S4. 🟢 Generowanie `id` wewnątrz handlera UI
+### S4. ✅ Generowanie `id` wewnątrz handlera UI — DONE
 
-**Lokalizacja:** [handleSaveExercise, linie 143–171](../app/exercises/index.tsx#L143-L171)
-
-Tworzenie identyfikatora (`baseId` + `Date.now().toString(36)`) to reguła domenowa
-zaszyta w komponencie. Powinna trafić do warstwy domeny/repozytorium
-(np. `ExerciseRepository.create(values)`), aby UI nie znał strategii ID.
+**Zrealizowano:** [createExerciseFromFormValues](../src/models/exercise.factory.ts)
+buduje model domenowy i generuje jego `id`. Hook ekranu wywołuje fabrykę przy
+zapisywaniu ćwiczenia, więc komponent UI nie implementuje strategii tworzenia ID.
 
 ---
 
