@@ -76,17 +76,15 @@ prezentacji/serwis aplikacyjny ubrany w repozytorium.
 w „Konsekwencjach negatywnych" jako świadomy kompromis (brak zapytań w AsyncStorage).
 Punkt zostaje jako dług do rozważenia (np. osobny `WorkoutService`/selektory).
 
-### S3. 🟡 `use-workout-screen` łączy mapowanie, stan UI i I/O
+### S3. ✅ `use-workout-screen` łączy mapowanie, stan UI i I/O — DONE
 
-**Lokalizacja:** [src/hooks/use-workout-screen.ts](../src/hooks/use-workout-screen.ts)
+**Zrealizowano:** mapowanie formularz↔domena znajduje się w
+[workout-set-form.mapper.ts](../src/hooks/workout-set-form.mapper.ts) jako
+niezależne funkcje. Hook ekranu treningu nadal orkiestruje stan, I/O i zapis
+z debounce, ale nie zawiera już konwersji pól formularza.
 
-W jednym module: konwersja formularz↔domena
-([mapSet/mapSetOrCreate/toWorkoutSet, linie 21–66](../src/hooks/use-workout-screen.ts#L21-L66)),
-stan modali wyboru (`typeSelectTarget`, `weightUnitSelectTarget`), ładowanie danych
-oraz zapis z debounce.
-
-**Propozycja:** wyciągnąć mapowanie do `set-form.mapper.ts` (czyste funkcje,
-łatwe do testów); hook orkiestruje stan i I/O.
+Testy mappera sprawdzają wartości zerowe, puste pola i wartości domyślne.
+Zachowano dotychczasowe formatowanie i parsowanie danych.
 
 ### S4. ✅ Generowanie `id` wewnątrz handlera UI — DONE
 

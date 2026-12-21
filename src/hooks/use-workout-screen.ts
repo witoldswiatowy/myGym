@@ -1,6 +1,11 @@
 import { TrainingDay } from "@/src/models/TrainingDay";
 import { WorkoutExercise } from "@/src/models/WorkoutExercise";
-import type { SetType } from "@/src/models/set-type";
+import {
+  createEmptyWorkoutSetForm,
+  mapWorkoutSetFormToModel,
+  mapWorkoutSetToForm,
+} from "./workout-set-form.mapper";
+import type { WorkoutSetForm } from "./workout-set-form.mapper";
 import { useEffect, useState } from "react";
 import { WorkoutSet } from "../models/WorkoutSet";
 import { useDebouncedValue } from "./use-debounced-value";
@@ -16,64 +21,6 @@ export type WorkoutScreenRepository = {
   updateSets(sets: WorkoutSet[]): Promise<void>;
 };
 
-type SetForm = {
-  id: string;
-  workoutExerciseId: string;
-  index: number;
-  type: SetType;
-  weight: string;
-  weightUnit: "kg" | "lb";
-  reps: string;
-  done: boolean;
-};
-
-function mapSet(set: WorkoutSet): SetForm {
-  return {
-    id: set.id,
-    workoutExerciseId: set.workoutExerciseId,
-    index: set.index,
-    type: set.type,
-    // weight: set.weight ? set.weight.toString() : "",
-    weight: set.weight != null ? set.weight.toString() : "",
-    weightUnit: set.weightUnit ?? "kg",
-    // reps: set.reps ? set.reps.toString() : "",
-    reps: set.reps != null ? set.reps.toString() : "",
-    done: set.done,
-  };
-}
-
-function mapSetOrCreate(
-  set: WorkoutSet | undefined,
-  workoutExerciseId: string,
-  index: number,
-): SetForm {
-  if (set) return mapSet(set);
-  return {
-    id: `new-${workoutExerciseId}-${index}`,
-    workoutExerciseId,
-    index,
-    type: "working",
-    weightUnit: "kg",
-    weight: "",
-    reps: "",
-    done: false,
-  };
-}
-
-// Konwertuj SetForm (stringi) na WorkoutSet (liczby) i zapisz
-function toWorkoutSet(formSet: SetForm): WorkoutSet {
-  return {
-    id: formSet.id,
-    workoutExerciseId: formSet.workoutExerciseId,
-    index: formSet.index,
-    type: formSet.type,
-    weight: formSet.weight ? parseFloat(formSet.weight) : undefined,
-    weightUnit: formSet.weightUnit,
-    reps: formSet.reps ? parseInt(formSet.reps) : undefined,
-    done: formSet.done,
-  };
-}
-
 export function useWorkoutScreen(
   trainingDayId: string | undefined,
   repository: WorkoutScreenRepository,
@@ -81,7 +28,7 @@ export function useWorkoutScreen(
   const [day, setDay] = useState<TrainingDay | null>(null);
   const [exercises, setExercises] = useState<WorkoutExerciseWithName[]>([]);
   const [setsByExerciseId, setSetsByExerciseId] = useState<
-    Record<string, SetForm[]>
+    Record<string, WorkoutSetForm[]>
   >({});
   const [typeSelectTarget, setTypeSelectTarget] = useState<{
     exerciseId: string;
@@ -97,7 +44,7 @@ export function useWorkoutScreen(
   function updateSetField(
     exerciseId: string,
     setId: string,
-    patch: Partial<SetForm>,
+    patch: Partial<WorkoutSetForm>,
   ) {
     setSetsByExerciseId((prev) => {
       const currentSets = prev[exerciseId] ?? [];
@@ -110,7 +57,7 @@ export function useWorkoutScreen(
     });
   }
 
-  function selectSetType(nextType: SetForm["type"]) {
+  function selectSetType(nextType: WorkoutSetForm["type"]) {
     if (!typeSelectTarget) return;
     updateSetField(typeSelectTarget.exerciseId, typeSelectTarget.setId, {
       type: nextType,
@@ -120,7 +67,7 @@ export function useWorkoutScreen(
     // więc ustawienie go na null ukryje modal
   }
 
-  function selectWeightUnit(nextUnit: SetForm["weightUnit"]) {
+  function selectWeightUnit(nextUnit: WorkoutSetForm["weightUnit"]) {
     if (!weightUnitSelectTarget) return;
     updateSetField(
       weightUnitSelectTarget.exerciseId,
@@ -142,9 +89,9 @@ export function useWorkoutScreen(
             details.exercises.map((exercise) => {
               const rawSets = details.setsByExerciseId[exercise.id] ?? [];
               const mappedSets = rawSets.length
-                ? rawSets.map(mapSet)
+                ? rawSets.map(mapWorkoutSetToForm)
                 : [0, 1, 2].map((index) =>
-                    mapSetOrCreate(undefined, exercise.id, index),
+                    createEmptyWorkoutSetForm(exercise.id, index),
                   );
               return [exercise.id, mappedSets];
             }),
@@ -161,7 +108,7 @@ export function useWorkoutScreen(
     // Spłaszcz wszystkie sety ze wszystkich ćwiczeń do jednej tablicy
     const allSets = Object.values(debouncedSetsByExerciseId)
       .flat()
-      .map(toWorkoutSet);
+      .map(mapWorkoutSetFormToModel);
 
     if (allSets.length === 0) return;
 

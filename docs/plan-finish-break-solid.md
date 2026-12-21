@@ -62,9 +62,9 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
   uzasadnia zmianę, czy wystarczy udokumentować świadomy kompromis. Punkt
   odłożony: hook historii zależy tylko od `getTrainingDays`; rozdzielanie
   publicznego repozytorium read/write nie przynosi obecnie wykazanej korzyści.
-- [ ] **S3 — mapowanie serii.** Rozważ wydzielenie mapowania formularz ↔ domena
-  z hooka treningu. Zachowaj obsługę wartości zerowych, pustych pól, wartości
-  domyślnych i sposób zapisu; zabezpiecz zachowanie odpowiednimi testami.
+- [x] **S3 — mapowanie serii.** Wydzielono konwersje formularz ↔ domena do
+  czystych funkcji w `src/hooks/workout-set-form.mapper.ts`. Testy obejmują zero,
+  puste pola i wartości domyślne; hook zachował dotychczasowe I/O i debounce.
 - [ ] **L1 — typy serii.** Po sprawdzeniu S3 porównaj rzeczywiste kontrakty
   modelu, formularza i wiersza. Współdziel typy tylko tam, gdzie reprezentują
   ten sam kontrakt; nie twórz hierarchii wyłącznie dla zasady.
@@ -105,3 +105,7 @@ commitów; squash merge nie zachowuje ich osobno.
   `getTrainingDays`; samo repozytorium pozostaje monolityczne, ale nie ma
   obecnie uzasadnienia dla dodatkowego podziału. Dokumentacja wskazuje warunek
   ponownego rozważenia. Zatwierdzono w commicie tej iteracji. Review: oczekuje.
+- **S3 — wykonany.** Mapowanie formularza serii przeniesione do
+  `src/hooks/workout-set-form.mapper.ts`. `tsc --noEmit` przeszedł, a Vitest
+  przeszedł 18/18 testów. Kod, testy i dokumentacja zatwierdzone w commicie tej
+  iteracji. Review: oczekuje.
