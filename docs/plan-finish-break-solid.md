@@ -79,9 +79,9 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
 - [x] **D3 — zależność między repozytoriami.** `WorkoutDetailsService` dostaje
   źródła przez wąskie kontrakty; `WorkoutRepository` nie importuje
   `ExerciseRepository`. Test obejmuje również brak nazwy ćwiczenia.
-- [ ] **D1 — miejsca składania zależności.** Oceń pozostały wybór konkretnych
-  implementacji w ekranach. Uzasadnij ewentualną dalszą zmianę; nie dodawaj
-  Contextu ani kontenera DI tylko po to, by usunąć importy.
+- [x] **D1 — miejsca składania zależności.** Ekrany są composition root:
+  wybierają implementacje i przekazują je hookom przez wąskie kontrakty.
+  Pozostawiono ten prosty układ; Context/kontener DI nie ma obecnie uzasadnienia.
 - [ ] **D4 — trwałość i logowanie.** Oceń potrzebę dodatkowych kontraktów
   storage i loggera. Zachowaj klucze, dane, seedowanie i obecny sposób
   obsługi błędów; jeśli rozwiązanie wymaga zmiany tych zachowań, odłóż punkt
@@ -123,4 +123,7 @@ commitów; squash merge nie zachowuje ich osobno.
 - **S2/D3 — implementacja i testy zakończone.** Wzbogacanie danych treningu
   nazwami ćwiczeń przeniesiono do serwisu wstrzykującego źródła przez kontrakty.
   `tsc --noEmit` przeszedł, Vitest 21/21. Filtrowanie i sortowanie pozostają
-  kompromisem opisanym w ADR 0004. Commit i review: oczekujące.
+  kompromisem opisanym w ADR 0004. Commit `a3e4f79`; review bez istotnych uwag.
+- **D1 — świadomie zamknięty na obecnym poziomie.** Ekrany składają zależności;
+  hooki używają wąskich kontraktów. ADR 0004 i `break-solid.md` opisują ten
+  wybór. Nie zmieniano kodu. Commit dokumentacji i review: oczekujące.

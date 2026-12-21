@@ -188,31 +188,18 @@ czasu, gdy pojawi się rzeczywisty konsument wymagający osobnego kontraktu.
 
 > Moduły wysokopoziomowe nie powinny zależeć od niskopoziomowych — oba od abstrakcji.
 
-### D1. 🔴 Ekrany i hooki zależą od konkretnych repozytoriów — częściowo otwarte
+### D1. 🟡 Ekrany wybierają konkretne repozytoria — świadomy composition root
 
-**Wykonany krok:** [useExercisesScreen](../src/hooks/use-exercises-screen.ts)
-przyjmuje jako argument wąski kontrakt repozytorium (`getAll`, `add`,
-`resetToSeed`), zamiast importować konkretną implementację.
-[ExercisesScreen](../app/exercises/index.tsx) przekazuje mu `ExerciseRepository`.
+Hooki [useExercisesScreen](../src/hooks/use-exercises-screen.ts),
+[useWorkoutScreen](../src/hooks/use-workout-screen.ts) i
+[useHistoryScreen](../src/hooks/use-history-screen.ts) przyjmują wąskie kontrakty
+zależności, zamiast importować implementacje repozytoriów. Ekrany przekazują im
+konkretne obiekty repozytoriów.
 
-[useWorkoutScreen](../src/hooks/use-workout-screen.ts) przyjmuje wąski kontrakt
-obejmujący `getWorkoutDetailsWithExerciseInfo` i `updateSets`.
-[WorkoutScreen](../app/workout/index.tsx) przekazuje mu `WorkoutRepository`.
-
-[useHistoryScreen](../src/hooks/use-history-screen.ts) przyjmuje wąski kontrakt
-z metodą `getTrainingDays`. [HistoryScreen](../app/history/index.tsx) przekazuje
-mu `WorkoutRepository`; hook nie zależy od konkretnej implementacji.
-
-Ekrany nadal wybierają konkretne implementacje repozytoriów i przekazują je
-hookom. Dzięki temu wybór źródła danych pozostaje po stronie ekranu, a logika
-hooka zależy tylko od potrzebnego mu kontraktu.
-
-**Skutek:** hooki można testować z atrapami repozytoriów, ale ekrany nadal
-wybierają i importują konkretne implementacje.
-**Niespójność z ADR:** [ADR 0004](adr/0004-wzorzec-repository.md) wprost wskazuje
-to jako kompromis i sugeruje rozważenie interfejsu, gdy pojawi się potrzeba testów.
-**Propozycja:** rozważyć kontrakty repozytoriów i przekazywanie zależności
-przez parametr/Context także dla pozostałych miejsc.
+Ekrany są tutaj composition root: wybierają implementację i przekazują ją do
+logiki. Hooki pozostają niezależne od AsyncStorage i konkretnego repozytorium.
+Nie wprowadzamy dodatkowego Contextu ani kontenera DI, dopóki aplikacja nie ma
+drugiej implementacji lub potrzeby globalnej podmiany zależności.
 
 ~~### D2. 🔴 UI sięga bezpośrednio do plików `*.data.ts`, omijając warstwę danych~~ **DONE**
 

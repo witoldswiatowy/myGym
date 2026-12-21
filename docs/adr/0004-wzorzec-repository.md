@@ -32,6 +32,10 @@ Zasady:
 
 - UI i custom hooki **nie wołają AsyncStorage bezpośrednio** — korzystają wyłącznie
   z repozytoriów.
+- Ekrany składają zależności: wybierają konkretne repozytoria i przekazują je
+  hookom przez wąskie kontrakty. Nie wprowadzamy globalnego kontenera DI, dopóki
+  nie pojawi się potrzeba współdzielenia lub podmiany implementacji w wielu
+  miejscach.
 - Repozytoria zwracają **modele domenowe** z [`src/models`](../../src/models).
 - Szczegóły trwałości (klucze, serializacja JSON, seedowanie) są ukryte wewnątrz
   repozytorium.
@@ -51,6 +55,7 @@ Zasady:
   `index`) — to mieszanie odpowiedzialności „dostęp do danych” z „logiką zapytań”,
   wynikające z braku zapytań w AsyncStorage. Pozostaje to świadomym kompromisem
   do czasu użycia storage z mechanizmem zapytań.
-- Repozytoria są **statycznymi obiektami** (brak interfejsów / wstrzykiwania
-  zależności). Jeśli pojawi się potrzeba mockowania w testach, warto rozważyć
-  wprowadzenie abstrakcji/interfejsu.
+- Repozytoria są **statycznymi obiektami**. Hooki przyjmują jednak wąskie
+  kontrakty, więc ich zachowanie można testować z atrapami bez kontenera DI.
+  Fabryki repozytoriów lub globalny provider należy rozważyć, gdy pojawi się
+  potrzeba testowania trwałości albo podmiany źródła danych na poziomie aplikacji.
