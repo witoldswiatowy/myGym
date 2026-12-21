@@ -23,6 +23,10 @@ obiekty z metodami asynchronicznymi:
 - [`WorkoutRepository`](../../src/repositories/workout.repository.ts) — `getTrainingDays`,
   `getExercisesForTrainingDay`, `getSetsForWorkoutExercise`, `updateSet`,
   `updateSets`, `getWorkoutDetails`.
+- Składanie danych z kilku repozytoriów na potrzeby ekranu należy do serwisu
+  aplikacyjnego, nie do jednego repozytorium. Przykładem jest
+  [`WorkoutDetailsService`](../../src/services/workout-details.service.ts),
+  który łączy szczegóły treningu z nazwami ćwiczeń przez wąskie kontrakty źródeł.
 
 Zasady:
 
@@ -45,7 +49,8 @@ Zasady:
 - Dodatkowa warstwa pośrednia.
 - Obecnie repozytoria realizują też **filtrowanie i sortowanie** (np. po `order`,
   `index`) — to mieszanie odpowiedzialności „dostęp do danych” z „logiką zapytań”,
-  wynikające z braku zapytań w AsyncStorage.
+  wynikające z braku zapytań w AsyncStorage. Pozostaje to świadomym kompromisem
+  do czasu użycia storage z mechanizmem zapytań.
 - Repozytoria są **statycznymi obiektami** (brak interfejsów / wstrzykiwania
   zależności). Jeśli pojawi się potrzeba mockowania w testach, warto rozważyć
   wprowadzenie abstrakcji/interfejsu.

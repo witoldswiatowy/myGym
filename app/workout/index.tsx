@@ -6,10 +6,23 @@ import WorkoutWeightUnitModal from "@/src/components/workout/workout-weight-unit
 import { localStyles } from "@/src/components/workout/workout.style";
 import { useWorkoutScreen } from "@/src/hooks/use-workout-screen";
 import { SET_TYPE_LABELS } from "@/src/models/set-type";
+import { ExerciseRepository } from "@/src/repositories/exercise.repository";
 import { WorkoutRepository } from "@/src/repositories/workout.repository";
+import { createWorkoutDetailsService } from "@/src/services/workout-details.service";
 import { spacing } from "@/src/theme/spacing";
 import { router, useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
+
+const workoutDetailsService = createWorkoutDetailsService(
+  WorkoutRepository,
+  ExerciseRepository,
+);
+
+const workoutScreenRepository = {
+  ...workoutDetailsService,
+  updateSets: (sets: Parameters<typeof WorkoutRepository.updateSets>[0]) =>
+    WorkoutRepository.updateSets(sets),
+};
 
 export default function WorkoutScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -24,7 +37,7 @@ export default function WorkoutScreen() {
     updateSetField,
     selectSetType,
     selectWeightUnit,
-  } = useWorkoutScreen(id, WorkoutRepository);
+  } = useWorkoutScreen(id, workoutScreenRepository);
 
   if (!day) {
     return (

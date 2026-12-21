@@ -1,5 +1,8 @@
 import { TrainingDay } from "@/src/models/TrainingDay";
-import { WorkoutExercise } from "@/src/models/WorkoutExercise";
+import type {
+  WorkoutDetailsWithExerciseInfo,
+  WorkoutExerciseWithName,
+} from "@/src/models/workout-details";
 import {
   createEmptyWorkoutSetForm,
   mapWorkoutSetFormToModel,
@@ -10,14 +13,10 @@ import { useEffect, useState } from "react";
 import { WorkoutSet } from "../models/WorkoutSet";
 import { useDebouncedValue } from "./use-debounced-value";
 
-type WorkoutExerciseWithName = WorkoutExercise & { name: string };
-
 export type WorkoutScreenRepository = {
-  getWorkoutDetailsWithExerciseInfo(trainingDayId: string): Promise<{
-    day: TrainingDay | null;
-    exercises: WorkoutExerciseWithName[];
-    setsByExerciseId: Record<string, WorkoutSet[]>;
-  }>;
+  getWorkoutDetailsWithExerciseInfo(
+    trainingDayId: string,
+  ): Promise<WorkoutDetailsWithExerciseInfo>;
   updateSets(sets: WorkoutSet[]): Promise<void>;
 };
 

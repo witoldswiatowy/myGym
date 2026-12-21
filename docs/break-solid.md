@@ -55,26 +55,19 @@ a komponent ma być prezentacyjny. Tu hooka brakuje — cała logika jest „inl
 **Propozycja:** wydzielić `use-exercises-screen.ts` (ładowanie, stan, słowniki,
 sortowanie) oraz osobny moduł sortowania; komponent zostawić jako widok.
 
-### S2. 🟡 `WorkoutRepository` miesza dostęp do danych z logiką zapytań i prezentacją
+### S2. ✅ Łączenie danych ekranu w `WorkoutRepository` — częściowo rozdzielone
 
-**Lokalizacja:** [src/repositories/workout.repository.ts](../src/repositories/workout.repository.ts)
+**Zrealizowano:** [WorkoutRepository](../src/repositories/workout.repository.ts)
+zwraca dane treningu, a łączenie ich z nazwami ćwiczeń wykonuje
+[WorkoutDetailsService](../src/services/workout-details.service.ts). Serwis
+otrzymuje źródła danych przez wąskie kontrakty i przygotowuje model szczegółów
+używany przez ekran.
 
-Oprócz czystego odczytu/zapisu repozytorium:
-
-- filtruje i sortuje („logika zapytań") —
-  [getExercisesForTrainingDay, linie 50–60](../src/repositories/workout.repository.ts#L50-L60),
-  [getSetsForWorkoutExercise, linie 62–70](../src/repositories/workout.repository.ts#L62-L70),
-- agreguje i **wzbogaca dane o nazwy ćwiczeń** (łączenie z `ExerciseRepository`
-  i budowa `name`) —
-  [getWorkoutDetailsWithExerciseInfo, linie 121–166](../src/repositories/workout.repository.ts#L121-L166).
-
-**Dlaczego łamie SRP:** „skąd biorę dane" i „jak je zestawiam pod konkretny ekran"
-to dwa różne powody do zmiany. `...WithExerciseInfo` to de facto warstwa
-prezentacji/serwis aplikacyjny ubrany w repozytorium.
-
-**Niespójność z ADR:** [ADR 0004](adr/0004-wzorzec-repository.md) sam wymienia to
-w „Konsekwencjach negatywnych" jako świadomy kompromis (brak zapytań w AsyncStorage).
-Punkt zostaje jako dług do rozważenia (np. osobny `WorkoutService`/selektory).
+Filtrowanie i sortowanie rekordów w repozytorium pozostają świadomym kompromisem:
+AsyncStorage nie oferuje zapytań, a te operacje są niezbędne do odczytu
+konkretnych dni i serii. Rozważenie ich przeniesienia ma sens dopiero po zmianie
+warstwy trwałości lub pojawieniu się innego mechanizmu zapytań. Decyzję opisuje
+[ADR 0004](adr/0004-wzorzec-repository.md).
 
 ### S3. ✅ `use-workout-screen` łączy mapowanie, stan UI i I/O — DONE
 
@@ -235,14 +228,12 @@ Synchroniczny odczyt zachowuje dotychczasową dostępność statycznych słownik
 Rozwiązanie realizuje zasadę z [ADR 0004](adr/0004-wzorzec-repository.md):
 dostęp do danych referencyjnych przechodzi przez repozytorium.
 
-### D3. 🟡 `WorkoutRepository` zależy bezpośrednio od `ExerciseRepository`
+### D3. ✅ `WorkoutRepository` zależy bezpośrednio od `ExerciseRepository` — DONE
 
-**Lokalizacja:**
-[import, linia 8](../src/repositories/workout.repository.ts#L8),
-[użycie w getWorkoutDetailsWithExerciseInfo, linie 121–166](../src/repositories/workout.repository.ts#L121-L166)
-
-Zależność moduł→moduł na konkretach, nie przez abstrakcję — utrudnia testowanie i
-zwiększa sprzężenie między repozytoriami.
+`WorkoutRepository` nie łączy już danych ćwiczeń. Składanie szczegółów ekranu
+wykonuje [WorkoutDetailsService](../src/services/workout-details.service.ts),
+który otrzymuje oba źródła danych przez wąskie kontrakty. Test serwisu używa
+atrap i sprawdza także przypadek brakującej nazwy ćwiczenia.
 
 ### D4. 🟡 Twarda zależność od `AsyncStorage` i `console`
 

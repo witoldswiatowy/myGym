@@ -73,13 +73,12 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
   przechowuje je `src/data/exercise-search-aliases.data.ts` i hook ekranu
   przekazuje je w `FilterOptions`. Test sprawdza konfigurację przekazaną przez
   wywołującego.
-- [ ] **S2 — odpowiedzialności repozytorium treningu.** Przeanalizuj
-  agregowanie danych oddzielnie od filtrowania i sortowania, które są
-  kompromisem opisanym w ADR 0004. Większą lub ryzykowną zmianę odłóż z
-  uzasadnieniem zamiast podejmować ją bez przeglądu użytkownika.
-- [ ] **D3 — zależność między repozytoriami.** Rozpatrz łącznie z wynikami S2,
-  ale nie zakładaj z góry dodatkowej warstwy. Zachowaj działanie szczegółów
-  treningu i obsługę brakujących nazw.
+- [x] **S2 — odpowiedzialności repozytorium treningu.** Wzbogacanie danych
+  nazwami ćwiczeń przeniesiono do serwisu. Filtrowanie i sortowanie pozostają
+  świadomym kompromisem `AsyncStorage`, opisanym w ADR 0004.
+- [x] **D3 — zależność między repozytoriami.** `WorkoutDetailsService` dostaje
+  źródła przez wąskie kontrakty; `WorkoutRepository` nie importuje
+  `ExerciseRepository`. Test obejmuje również brak nazwy ćwiczenia.
 - [ ] **D1 — miejsca składania zależności.** Oceń pozostały wybór konkretnych
   implementacji w ekranach. Uzasadnij ewentualną dalszą zmianę; nie dodawaj
   Contextu ani kontenera DI tylko po to, by usunąć importy.
@@ -121,3 +120,7 @@ commitów; squash merge nie zachowuje ich osobno.
   słownika. `tsc --noEmit` przeszedł, a Vitest 20/20. Commit implementacji:
   `c69e436`. Review potwierdził zachowanie wyszukiwania; poprawiono jego uwagę
   o nieaktualnym statusie w planie w kolejnym commicie.
+- **S2/D3 — implementacja i testy zakończone.** Wzbogacanie danych treningu
+  nazwami ćwiczeń przeniesiono do serwisu wstrzykującego źródła przez kontrakty.
+  `tsc --noEmit` przeszedł, Vitest 21/21. Filtrowanie i sortowanie pozostają
+  kompromisem opisanym w ADR 0004. Commit i review: oczekujące.

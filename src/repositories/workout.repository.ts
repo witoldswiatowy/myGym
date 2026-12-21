@@ -6,7 +6,7 @@ import {
 import { TrainingDay } from "@/src/models/TrainingDay";
 import { WorkoutExercise } from "@/src/models/WorkoutExercise";
 import { WorkoutSet } from "@/src/models/WorkoutSet";
-import { ExerciseRepository } from "@/src/repositories/exercise.repository";
+import type { WorkoutDetails } from "@/src/models/workout-details";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const STORAGE_KEYS = {
@@ -14,14 +14,6 @@ const STORAGE_KEYS = {
   workoutExercises: "workout-exercises.v1",
   workoutSets: "workout-sets.v1",
 } as const;
-
-export type WorkoutDetails = {
-  day: TrainingDay | null;
-  exercises: WorkoutExercise[];
-  setsByExerciseId: Record<string, WorkoutSet[]>;
-};
-
-export type WorkoutExerciseWithName = WorkoutExercise & { name: string };
 
 async function getOrSeed<T>(key: string, seed: T): Promise<T> {
   try {
@@ -115,38 +107,6 @@ export const WorkoutRepository = {
       day,
       exercises,
       setsByExerciseId,
-    };
-  },
-
-  async getWorkoutDetailsWithExerciseInfo(
-    trainingDayId: string,
-  ): Promise<
-    Omit<WorkoutDetails, "exercises"> & { exercises: WorkoutExerciseWithName[] }
-  > {
-    const [details, allExercises] = await Promise.all([
-      this.getWorkoutDetails(trainingDayId),
-      ExerciseRepository.getAll(),
-    ]);
-
-    const exerciseNameById = allExercises.reduce<Record<string, string>>(
-      (acc, exercise) => {
-        acc[exercise.id] = exercise.name;
-        return acc;
-      },
-      {},
-    );
-
-    const exercisesWithName = details.exercises.map((workoutExercise) => ({
-      ...workoutExercise,
-      name:
-        exerciseNameById[workoutExercise.exerciseId] ??
-        workoutExercise.exerciseId,
-    }));
-
-    return {
-      day: details.day,
-      setsByExerciseId: details.setsByExerciseId,
-      exercises: exercisesWithName,
     };
   },
 
