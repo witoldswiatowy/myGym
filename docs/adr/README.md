@@ -36,6 +36,7 @@ Każdy ADR odpowiada na trzy pytania:
 | [0006](0006-logika-ekranow-w-custom-hookach.md) | Logika ekranów w custom hookach i model formularza | Zaakceptowany |
 | [0007](0007-struktura-projektu-i-konwencje.md) | Struktura projektu i konwencje kodu | Zaakceptowany |
 | [0008](0008-dwujezyczne-wyszukiwanie-cwiczen.md) | Dwujęzyczne, tolerancyjne wyszukiwanie ćwiczeń | Zaakceptowany |
+| [0009](0009-offline-first-i-przyszly-backend.md) | Offline-first i przygotowanie na przyszły backend | Zaakceptowany |
 
 ## Jak dodać nowy ADR
 
