@@ -1,4 +1,5 @@
 import { mapExerciseToTableRow } from "@/src/components/exercises/exercise-table-row.mapper";
+import { EXERCISE_SEARCH_ALIASES } from "@/src/data/exercise-search-aliases.data";
 import { Exercise } from "@/src/models/Exercise";
 import { createExerciseFromFormValues } from "@/src/models/exercise.factory";
 import type { ExerciseFormValues } from "@/src/models/ExerciseFormValues";
@@ -46,6 +47,7 @@ export function useExercisesScreen(repository: ExercisesScreenRepository) {
         query: debouncedSearchQuery,
         muscleNameById: lookups.muscleNameById,
         muscleNameEnById: lookups.muscleNameEnById,
+        aliases: EXERCISE_SEARCH_ALIASES,
       }),
     [exercises, debouncedSearchQuery, lookups],
   );

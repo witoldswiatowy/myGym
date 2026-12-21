@@ -69,9 +69,10 @@ na podstawie aktualnego kodu; zależne punkty można podzielić lub połączyć.
   `WorkoutSet`; `WorkoutSetRowData` wyprowadza swój podzbiór przez `Pick`.
   Formularz zachowuje tekstowe pola edytowalne, bez hierarchii niepotrzebnych
   typów.
-- [ ] **O3 — aliasy wyszukiwania.** Oceń wydzielenie danych aliasów z logiki.
-  Zachowaj wyszukiwanie i obecne aliasy; wstrzykiwanie konfiguracji wprowadzaj
-  tylko, jeśli jest uzasadnione.
+- [x] **O3 — aliasy wyszukiwania.** Aliasów nie ma już w module logiki:
+  przechowuje je `src/data/exercise-search-aliases.data.ts` i hook ekranu
+  przekazuje je w `FilterOptions`. Test sprawdza konfigurację przekazaną przez
+  wywołującego.
 - [ ] **S2 — odpowiedzialności repozytorium treningu.** Przeanalizuj
   agregowanie danych oddzielnie od filtrowania i sortowania, które są
   kompromisem opisanym w ADR 0004. Większą lub ryzykowną zmianę odłóż z
@@ -113,5 +114,8 @@ commitów; squash merge nie zachowuje ich osobno.
   regresyjny, bez zmiany implementacji. Po poprawce `tsc --noEmit` przeszedł,
   a Vitest 19/19. Commit poprawki review: `e9a0922`; review ponowne bez uwag.
 - **L1 — implementacja i kontrola typów zakończone.** `WorkoutSetForm` i
-  `WorkoutSetRowData` wyprowadzają współdzielone pola przez `Pick`. Walidacja
-  TypeScript i Vitest oczekują na wykonanie przed commitem. Review: oczekuje.
+  `WorkoutSetRowData` wyprowadzają współdzielone pola przez `Pick`. TypeScript
+  i Vitest przeszły; commit `4142937`. Review bez istotnych uwag.
+- **O3 — implementacja i testy zakończone.** Aliasów dostarcza konfiguracja
+  `EXERCISE_SEARCH_ALIASES` w `FilterOptions`; dołączono test wstrzykniętego
+  słownika. Walidacja i commit: oczekujące. Review: oczekuje.

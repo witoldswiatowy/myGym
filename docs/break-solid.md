@@ -118,12 +118,13 @@ Zachowano istniejące nazwy i kolejność typów (`warmup`, `working`, `drop`,
 `failure`), etykiety widoczne w aplikacji oraz sposób zapisu serii. Nie zmieniano
 danych treningowych ani pozostałych punktów SOLID.
 
-### O3. 🟢 Słownik aliasów językowych wbity w moduł logiki
+### O3. ✅ Słownik aliasów językowych w module logiki — DONE
 
-**Lokalizacja:** [CROSS_LANG_ALIASES, linie 9–22](../src/search/filter-exercises.ts#L9-L22)
-
-Rozszerzenie wyszukiwania o kolejne synonimy/języki wymaga edycji kodu funkcji.
-**Propozycja:** przenieść do danych/konfiguracji i wstrzykiwać przez `FilterOptions`.
+Aliasów wyszukiwania nie definiuje już logika
+[filter-exercises.ts](../src/search/filter-exercises.ts). Domyślne aliasy są
+przechowywane w [exercise-search-aliases.data.ts](../src/data/exercise-search-aliases.data.ts)
+i przekazywane do `filterExercises` przez `FilterOptions`. Test sprawdza również
+użycie innego słownika przekazanego przez wywołującego.
 
 ---
 

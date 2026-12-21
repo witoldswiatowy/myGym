@@ -1,25 +1,11 @@
 import { Exercise } from "@/src/models/Exercise";
 
-interface FilterOptions {
+export interface FilterOptions {
   query: string;
   muscleNameById: Record<string, string>;
   muscleNameEnById: Record<string, string>;
+  aliases: Record<string, string[]>;
 }
-
-const CROSS_LANG_ALIASES: Record<string, string[]> = {
-  barki: ["shoulders", "delts", "deltoids", "naramienne"],
-  shoulders: ["barki", "naramienne", "delty"],
-  klatka: ["chest", "pecs", "pec"],
-  chest: ["klatka", "klatka piersiowa"],
-  plecy: ["back", "lats", "grzbiet"],
-  back: ["plecy", "grzbiet", "lats"],
-  brzuch: ["abs", "core"],
-  abs: ["brzuch", "core"],
-  nogi: ["legs", "lower body"],
-  legs: ["nogi", "dolne partie"],
-  ramiona: ["arms"],
-  arms: ["ramiona"],
-};
 
 function normalizeText(value: string): string {
   return value
@@ -29,14 +15,17 @@ function normalizeText(value: string): string {
     .trim();
 }
 
-function expandQuery(normalizedQuery: string): string[] {
+function expandQuery(
+  normalizedQuery: string,
+  aliasesByTerm: Record<string, string[]>,
+): string[] {
   if (!normalizedQuery) {
     return [];
   }
 
   const expanded = new Set<string>([normalizedQuery]);
 
-  for (const [base, aliases] of Object.entries(CROSS_LANG_ALIASES)) {
+  for (const [base, aliases] of Object.entries(aliasesByTerm)) {
     if (base.includes(normalizedQuery) || normalizedQuery.includes(base)) {
       expanded.add(base);
       for (const alias of aliases) {
@@ -77,7 +66,7 @@ export function filterExercises(
     return exercises;
   }
 
-  const queryVariants = expandQuery(normalizedQuery);
+  const queryVariants = expandQuery(normalizedQuery, options.aliases);
 
   return exercises.filter((exercise) => {
     const searchableText = buildSearchText(

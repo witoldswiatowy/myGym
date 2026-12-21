@@ -32,12 +32,14 @@ const options = {
     deltoids: "Shoulders",
     quadriceps: "Quadriceps",
   },
+  aliases: { shoulders: ["barki"] },
 };
 
 describe("filterExercises", () => {
   it("finds exercises by a Polish muscle name when searching in English", () => {
     const result = filterExercises(exercises, {
       ...options,
+      muscleNameEnById: {},
       query: "shoulders",
     });
 
@@ -51,5 +53,15 @@ describe("filterExercises", () => {
     });
 
     expect(result.map((exercise) => exercise.id)).toEqual(["squat"]);
+  });
+
+  it("uses aliases supplied through the filter options", () => {
+    const result = filterExercises(exercises, {
+      ...options,
+      aliases: { shoulder_area: ["shoulders"] },
+      query: "shoulder_area",
+    });
+
+    expect(result.map((exercise) => exercise.id)).toEqual(["lateral-raise"]);
   });
 });
