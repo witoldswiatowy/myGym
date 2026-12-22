@@ -1,0 +1,160 @@
+{
+  "git.ignoreMissingGitWarning": true,
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "chat.tools.urls.autoApprove": {
+    "https://code.visualstudio.com": true,
+    "https://github.com/microsoft/vscode/wiki/*": true,
+    "https://onecx.github.io": true,
+    "https://github.com/onecx/onecx-test-operator": true,
+    "https://raw.githubusercontent.com/onecx/onecx-test-operator/main": true,
+    "https://angular.dev/guide/signals/effect": {
+      "approveRequest": false,
+      "approveResponse": true
+    },
+    "https://jsonplaceholder.typicode.com": {
+      "approveRequest": false,
+      "approveResponse": true
+    },
+    "https://127.0.0.1": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://expo.dev": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "http://localhost:8081": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://docs.expo.dev": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://developer.apple.com": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://faq.altstore.io": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://render.com": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://neon.com": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://railway.com": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://cloud.google.com": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://supabase.com": {
+      "approveRequest": true,
+      "approveResponse": false
+    },
+    "https://docs.oracle.com": {
+      "approveRequest": true,
+      "approveResponse": false
+    }
+  },
+  "workbench.startupEditor": "none",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "chat.tools.terminal.autoApprove": {
+    "Convert-ToSnake": true,
+    "Set-Content": true,
+    "ForEach-Object": true,
+    "Group-Object": true,
+    "git -C ../myGym-angular": true,
+    "npx tsc": true,
+    "/^cd \\.\\./myGym-angular; node -e \"const fs=require\\('fs'\\);const f=fs\\.readFileSync\\('src/app/data/exercises\\.data\\.ts','utf8'\\);const muscles=new Set\\(fs\\.readFileSync\\('src/app/data/muscles\\.data\\.ts','utf8'\\)\\.match\\(/id: '\\(\\[\\^'\\]\\+\\)'/g\\)\\.map\\(s=>s\\.slice\\(5,-1\\)\\)\\);const equip=new Set\\(fs\\.readFileSync\\('src/app/data/equipment\\.data\\.ts','utf8'\\)\\.match\\(/id: '\\(\\[\\^'\\]\\+\\)'/g\\)\\.map\\(s=>s\\.slice\\(5,-1\\)\\)\\);const tags=new Set\\(fs\\.readFileSync\\('src/app/data/tags\\.data\\.ts','utf8'\\)\\.match\\(/id: '\\(\\[\\^'\\]\\+\\)'/g\\)\\.map\\(s=>s\\.slice\\(5,-1\\)\\)\\);let bad=\\[\\];const blocks=f\\.split\\('\\{'\\)\\.slice\\(1\\);let mUsed=new Set\\(\\),eUsed=new Set\\(\\),tUsed=new Set\\(\\);for\\(const b of blocks\\)\\{const pm=b\\.match\\(/primaryMuscleId: '\\(\\[\\^'\\]\\+\\)'/\\);if\\(pm\\)\\{if\\(!muscles\\.has\\(pm\\[1\\]\\)\\)bad\\.push\\('primary '\\+pm\\[1\\]\\);mUsed\\.add\\(pm\\[1\\]\\);\\}const sm=b\\.match\\(/secondaryMuscleIds: \\\\\\[\\(\\[\\^\\\\\\]\\]\\*\\)\\\\\\]/\\);if\\(sm\\)\\{\\(sm\\[1\\]\\.match\\(/'\\(\\[\\^'\\]\\+\\)'/g\\)\\|\\|\\[\\]\\)\\.map\\(s=>s\\.slice\\(1,-1\\)\\)\\.forEach\\(x=>\\{if\\(!muscles\\.has\\(x\\)\\)bad\\.push\\('secondary '\\+x\\);mUsed\\.add\\(x\\);\\}\\);\\}const eq=b\\.match\\(/equipmentIds: \\\\\\[\\(\\[\\^\\\\\\]\\]\\*\\)\\\\\\]/\\);if\\(eq\\)\\{\\(eq\\[1\\]\\.match\\(/'\\(\\[\\^'\\]\\+\\)'/g\\)\\|\\|\\[\\]\\)\\.map\\(s=>s\\.slice\\(1,-1\\)\\)\\.forEach\\(x=>\\{if\\(!equip\\.has\\(x\\)\\)bad\\.push\\('equip '\\+x\\);eUsed\\.add\\(x\\);\\}\\);\\}const tg=b\\.match\\(/tagIds: \\\\\\[\\(\\[\\^\\\\\\]\\]\\*\\)\\\\\\]/\\);if\\(tg\\)\\{\\(tg\\[1\\]\\.match\\(/'\\(\\[\\^'\\]\\+\\)'/g\\)\\|\\|\\[\\]\\)\\.map\\(s=>s\\.slice\\(1,-1\\)\\)\\.forEach\\(x=>\\{if\\(!tags\\.has\\(x\\)\\)bad\\.push\\('tag '\\+x\\);tUsed\\.add\\(x\\);\\}\\);\\}\\}console\\.log\\('DICT muscles='\\+muscles\\.size\\+' equip='\\+equip\\.size\\+' tags='\\+tags\\.size\\);console\\.log\\('USED muscles='\\+mUsed\\.size\\+' equip='\\+eUsed\\.size\\+' tags='\\+tUsed\\.size\\);console\\.log\\('DANGLING='\\+\\(bad\\.length\\?bad\\.join\\(', '\\):'NONE'\\)\\);\"$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^git stash 2>&1 ; \\.\\\\mvnw test -pl \\. -Dtest=\"AiStaffingAssistantApplicationTests,DocumentFileValidatorTest\" -q 2>&1 \\| Select-String \"Tests run:\\|BUILD\" \\| Select-Object -Last 5 ; git stash pop 2>&1 \\| Out-Null$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^npm run lint$/": true,
+    "/^npm run build$/": true,
+    "/^node 'C:\\\\Users\\\\wswiatow\\\\\\.copilot\\\\session-state\\\\e62297cc-587e-4a60-9560-daba54b31a55\\\\files\\\\dashboard-shortcuts-check\\.cjs'$/": true,
+    "/^git -c safe\\.directory=C:/Users/wswiatow/Volvo/volvo-demo --no-pager diff --check$/": true,
+    "/^git -c safe\\.directory=C:/Users/wswiatow/Volvo/volvo-demo --no-pager status --short$/": true,
+    "/^npm run lint 2>&1$/": true,
+    "/^npm run build 2>&1$/": true,
+    "/^Select -Last 12$/": true,
+    "/^Select -First 20$/": true,
+    "/^Test-Path \"\\$env:TEMP\\\\pw-eox\"$/": true,
+    "/^Select Name$/": true,
+    "/^curl\\.exe --fail --location --silent --show-error https://randomuser\\.me/copyright$/": true,
+    "/^Test-Path \"\\$env:TEMP\\\\pw-eox\\\\node_modules\\\\playwright-core\"$/": true,
+    "/^node --input-type=module$/": true,
+    "/^node -e \"require\\('playwright-core'\\)\"$/": true,
+    "/^curl\\.exe --fail --silent http://127\\.0\\.0\\.1:5199/production -o NUL$/": true,
+    "/^node C:\\\\Users\\\\wswiatow\\\\\\.copilot\\\\session-state\\\\3cb2ce7e-40c4-4108-801a-faa92d9478e8\\\\files\\\\theme-validation\\\\check\\.mjs$/": true,
+    "/^node check\\.mjs$/": true,
+    "/^node routes\\.mjs$/": true,
+    "/^Remove-Item -LiteralPath 'C:\\\\Users\\\\wswiatow\\\\Volvo\\\\volvo-demo\\\\1920-default-dashboard\\.png'$/": true,
+    "/^python -c \"import playwright; print\\(playwright\\.__file__\\)\"$/": true,
+    "/^python -m pip install --user -r scripts\\\\requirements\\.txt playwright$/": true,
+    "/^npm run generate:data$/": true,
+    "/^git -c safe\\.directory=C:/Users/wswiatow/Volvo/volvo-demo --no-pager diff --stat$/": true,
+    "/^git -c safe\\.directory=C:/Users/wswiatow/Volvo/volvo-demo -c core\\.safecrlf=false --no-pager diff --numstat$/": true,
+    "/^python scripts\\\\test-product-type-coverage\\.py$/": true,
+    "/^python -c \"from playwright\\.sync_api import sync_playwright; p=sync_playwright\\(\\)\\.start\\(\\); b=p\\.chromium\\.launch\\(channel='chrome',headless=True\\); print\\(b\\.version\\); b\\.close\\(\\); p\\.stop\\(\\)\"$/": true,
+    "/^python -m playwright install chromium$/": true,
+    "/^git -c safe\\.directory=C:/Users/wswiatow/Volvo/volvo-demo --no-pager ls-files --others --exclude-standard$/": true,
+    "/^git -c safe\\.directory=C:/Users/wswiatow/Volvo/volvo-demo -c core\\.safecrlf=false --no-pager diff --check$/": true,
+    "/^Remove-Item -LiteralPath 'C:\\\\Users\\\\wswiatow\\\\Volvo\\\\volvo-demo\\\\scripts\\\\__pycache__\\\\generate-data\\.cpython-314\\.pyc'$/": true,
+    "/^Remove-Item -LiteralPath 'C:\\\\Users\\\\wswiatow\\\\Volvo\\\\volvo-demo\\\\scripts\\\\__pycache__'$/": true,
+    "/^node -e \"for \\(const n of \\['playwright','@playwright/test'\\]\\) \\{try \\{console\\.log\\(n,import\\.meta\\.resolve\\(n\\)\\)\\} catch \\{console\\.log\\(n,'not installed'\\)\\}\\}\"$/": true,
+    "/^python scripts\\\\test-compare-history\\.py$/": true,
+    "/^python C:\\\\Users\\\\wswiatow\\\\\\.copilot\\\\session-state\\\\2b5af52d-2df5-4450-a9e4-ce30235c54fd\\\\files\\\\validate_compare\\.py$/": true,
+    "/^python C:\\\\Users\\\\wswiatow\\\\\\.copilot\\\\session-state\\\\2b5af52d-2df5-4450-a9e4-ce30235c54fd\\\\files\\\\validate_compare_layout\\.py$/": true,
+    "/^node --version$/": true,
+    "/^node -e \"for \\(const p of \\['playwright','@playwright/test','puppeteer'\\]\\) \\{ try \\{ console\\.log\\(p,import\\.meta\\.resolve\\(p\\)\\) \\} catch \\{ console\\.log\\(p,'unavailable'\\) \\} \\}\"$/": true,
+    "&": true,
+    "/^Test-Path -LiteralPath 'C:\\\\Users\\\\wswiatow\\\\\\.copilot\\\\session-state\\\\4a632b65-bf43-4f9b-bc6e-e0e04f33b890\\\\files\\\\recent-chrome-profile'$/": true,
+    "/^Remove-Item -LiteralPath 'C:\\\\Users\\\\wswiatow\\\\\\.copilot\\\\session-state\\\\4a632b65-bf43-4f9b-bc6e-e0e04f33b890\\\\files\\\\recent-chrome-profile' -Recurse -Force$/": true,
+    "/^Stop-Process -Id 15188,7628,1020,30792,29028,19296,37164,23884,1420 -Force$/": true,
+    "/^Remove-Item -LiteralPath 'C:\\\\Users\\\\wswiatow\\\\\\.copilot\\\\session-state\\\\4a632b65-bf43-4f9b-bc6e-e0e04f33b890\\\\files\\\\recent-chrome-profile' -Recurse -Force -ErrorAction Stop$/": true,
+    "git ls-tree": true,
+    "Test-Path": true,
+    "Remove-Item": true,
+    "mvn -o '-Dtest=DemandProfilingPromptBuilderTest,DemandProfilingServiceTest,DemandMapperTest,DemandValidationServiceTest'": true,
+    "mvn -o -f src\\backend\\pom.xml": true,
+    "mvn -B -ntp -U -f 'C:\\Users\\wswiatow\\.copilot\\session-state\\c5877798-a2a1-4251-ad7f-8bdabb6218aa\\files\\maven-import-repair-pom.xml'": true,
+    "javap": true,
+    "/^node \\.\\\\node_modules\\\\typescript\\\\bin\\\\tsc --noEmit$/": true,
+    "/^node \\.\\\\node_modules\\\\eslint\\\\bin\\\\eslint\\.js src\\\\hooks\\\\use-workout-screen\\.ts app\\\\workout\\\\index\\.tsx$/": true,
+    "/^\\.\\\\node_modules\\\\\\.bin\\\\tsc\\.cmd --noEmit$/": true,
+    "/^\\.\\\\node_modules\\\\\\.bin\\\\vitest\\.cmd run$/": true,
+    "/^node \\.\\\\node_modules\\\\vitest\\\\vitest\\.mjs run$/": true,
+    "/^node \\.\\\\node_modules\\\\eslint\\\\bin\\\\eslint\\.js src\\\\search\\\\sort-exercises\\.ts src\\\\search\\\\sort-exercises\\.spec\\.ts$/": true,
+    "/^node \\.\\\\node_modules\\\\eslint\\\\bin\\\\eslint\\.js app\\\\exercises\\\\index\\.tsx src\\\\hooks\\\\use-exercises-screen\\.ts src\\\\components\\\\exercises\\\\exercise-table-row\\.tsx src\\\\components\\\\exercises\\\\exercise-table-row\\.mapper\\.ts src\\\\components\\\\exercises\\\\exercise-table-row\\.mapper\\.spec\\.ts$/": true,
+    "git switch": true,
+    "git commit": true,
+    "npm test": true,
+    ".\\node_modules\\.bin\\eslint.cmd": true,
+    "/^node \\.\\\\node_modules\\\\vitest\\\\vitest\\.mjs run src/repositories/exercise\\.repository\\.spec\\.ts src/repositories/workout\\.repository\\.spec\\.ts$/": true
+  },
+  "remote.autoForwardPortsSource": "hybrid",
+  "containers.containerClient": "com.microsoft.visualstudio.containers.docker",
+  "containers.orchestratorClient": "com.microsoft.visualstudio.orchestrators.dockercompose",
+  "github.copilot.chat.localIndex.enabled": true,
+  "github.copilot.chat.agentDebugLog.fileLogging.enabled": true,
+  "chat.viewSessions.orientation": "stacked",
+  "chat.agentHost.agentDebugLog.enabled": true
+}
