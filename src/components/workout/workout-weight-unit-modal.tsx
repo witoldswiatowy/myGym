@@ -1,9 +1,9 @@
+import {
+  SET_WEIGHT_UNIT_OPTIONS,
+  type WeightUnit,
+} from "@/src/models/weight-unit";
 import { Modal, Pressable, Text, View } from "react-native";
 import { localStyles } from "./workout.style";
-
-type WeightUnit = "kg" | "lb";
-
-const SET_WEIGHT_UNIT_OPTIONS: WeightUnit[] = ["kg", "lb"];
 
 type WorkoutWeightUnitModalProps = {
   isVisible: boolean;

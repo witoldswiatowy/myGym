@@ -60,3 +60,8 @@ lub kontenera DI nie jest konieczne wyłącznie do takiego przeniesienia.
   tabel i zapytań SQLite wymagałaby dalszych zmian, nie tylko podmiany adaptera.
 - Filtrowanie i sortowanie w pamięci pozostają do ponownej oceny przy zmianie
   potrzeb lub mechanizmu trwałości.
+- Nie rozdzielamy na razie publicznego API repozytorium treningu na część do
+  odczytu i część do zapisu: [hook historii](../../src/hooks/use-history-screen.ts)
+  już korzysta z wąskiego kontraktu obejmującego tylko `getTrainingDays`.
+  Wrócimy do podziału, gdy pojawi się konsument, któremu nie wystarczy taki
+  kontrakt.

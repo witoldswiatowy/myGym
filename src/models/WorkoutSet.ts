@@ -1,4 +1,5 @@
 import type { SetType } from "./set-type";
+import type { WeightUnit } from "./weight-unit";
 
 export type { SetType } from "./set-type";
 
@@ -15,7 +16,7 @@ export interface WorkoutSet {
   type: SetType;
 
   weight?: number;
-  weightUnit?: "kg" | "lb";
+  weightUnit?: WeightUnit;
   distance?: number;
   distanceUnit?: "m" | "km" | "ft" | "yd";
   durationSec?: number; // czas trwania, np. dla cardio
