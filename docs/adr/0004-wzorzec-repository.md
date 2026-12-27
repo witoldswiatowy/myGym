@@ -23,22 +23,11 @@ obiekty z metodami asynchronicznymi:
 - [`WorkoutRepository`](../../src/repositories/workout.repository.ts) — `getTrainingDays`,
   `getExercisesForTrainingDay`, `getSetsForWorkoutExercise`, `updateSet`,
   `updateSets`, `getWorkoutDetails`.
-- Składanie danych z kilku repozytoriów na potrzeby ekranu należy do serwisu
-  aplikacyjnego, nie do jednego repozytorium. Przykładem jest
-  [`WorkoutDetailsService`](../../src/services/workout-details.service.ts),
-  który łączy szczegóły treningu z nazwami ćwiczeń przez wąskie kontrakty źródeł.
 
 Zasady:
 
 - UI i custom hooki **nie wołają AsyncStorage bezpośrednio** — korzystają wyłącznie
   z repozytoriów.
-- Repozytoria zależą od kontraktu `KeyValueStore` i `RepositoryLogger`;
-  domyślne obiekty używają adaptera AsyncStorage i `console`. Fabryki przyjmują
-  te zależności, co umożliwia ich zastępowanie w testach.
-- Ekrany składają zależności: wybierają konkretne repozytoria i przekazują je
-  hookom przez wąskie kontrakty. Nie wprowadzamy globalnego kontenera DI, dopóki
-  nie pojawi się potrzeba współdzielenia lub podmiany implementacji w wielu
-  miejscach.
 - Repozytoria zwracają **modele domenowe** z [`src/models`](../../src/models).
 - Szczegóły trwałości (klucze, serializacja JSON, seedowanie) są ukryte wewnątrz
   repozytorium.
@@ -56,8 +45,7 @@ Zasady:
 - Dodatkowa warstwa pośrednia.
 - Obecnie repozytoria realizują też **filtrowanie i sortowanie** (np. po `order`,
   `index`) — to mieszanie odpowiedzialności „dostęp do danych” z „logiką zapytań”,
-  wynikające z braku zapytań w AsyncStorage. Pozostaje to świadomym kompromisem
-  do czasu użycia storage z mechanizmem zapytań.
-- Aplikacja używa domyślnych obiektów repozytoriów, utworzonych przez fabryki.
-  Globalny provider nadal nie jest potrzebny; ekrany przekazują repozytoria
-  hookom przez wąskie kontrakty.
+  wynikające z braku zapytań w AsyncStorage.
+- Repozytoria są **statycznymi obiektami** (brak interfejsów / wstrzykiwania
+  zależności). Jeśli pojawi się potrzeba mockowania w testach, warto rozważyć
+  wprowadzenie abstrakcji/interfejsu.

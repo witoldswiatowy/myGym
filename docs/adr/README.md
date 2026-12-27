@@ -37,6 +37,7 @@ Każdy ADR odpowiada na trzy pytania:
 | [0007](0007-struktura-projektu-i-konwencje.md) | Struktura projektu i konwencje kodu | Zaakceptowany |
 | [0008](0008-dwujezyczne-wyszukiwanie-cwiczen.md) | Dwujęzyczne, tolerancyjne wyszukiwanie ćwiczeń | Zaakceptowany |
 | [0009](0009-offline-first-i-przyszly-backend.md) | Offline-first i przygotowanie na przyszły backend | Zaakceptowany |
+| [0010](0010-rozwoj-wzorca-repository.md) | Rozwój wzorca Repository (ADR 0004 v2) | Proponowany |
 
 ## Jak dodać nowy ADR
 
