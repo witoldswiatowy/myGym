@@ -43,3 +43,10 @@ Kwoty, limity i zasady mogą się zmienić; warto je ponownie sprawdzić przed w
 - [AltStore: instalacja na Windowsie](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows)
 - [Expo: dystrybucja wewnętrzna](https://docs.expo.dev/build/internal-distribution/)
 - [Expo: cennik usług](https://expo.dev/pricing)
+
+## 2. Zegarek, tętno i timer
+
+Po MVP warto sprawdzić, czy da się powiązać pomiary tętna z seriami treningu
+i czy timer powinien działać w aplikacji, na zegarku lub niezależnie od
+integracji. Możliwości Huawei Watch GT 6 i dostęp do jego danych wymagają
+osobnej weryfikacji. Ręczne wpisanie czasu treningu nie zależy od tego tematu.

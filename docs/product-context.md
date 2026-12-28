@@ -16,7 +16,7 @@ Powstała jako cyfrowa ewolucja rozbudowanego workflow opartego wcześniej o ark
 
 - Zbyt skomplikowane aplikacje treningowe zniechęcają początkujących.
 - Proste aplikacje często nie skalują się do potrzeb zaawansowanej analityki.
-- Ćwiczenia wielostawowe bywają modelowane zbyt uproszczenie.
+- Modele ćwiczeń wielostawowych bywają zbyt uproszczone.
 - Zależność od stałego internetu obniża niezawodność i poczucie kontroli nad danymi.
 
 ## Zakres funkcjonalny
@@ -36,11 +36,26 @@ Powstała jako cyfrowa ewolucja rozbudowanego workflow opartego wcześniej o ark
 - wsparcie planów i szablonów
 - opcjonalne metryki intensywności (RIR/RPE)
 
+## Ustalenia produktowe
+
+- Podstawowe funkcje działają bez internetu i konta. Rolę przyszłego konta
+  i synchronizacji opisuje [ADR 0009](adr/0009-offline-first-i-przyszly-backend.md).
+- Zakładka Workout jest punktem startowym: pokazuje trening na dziś, a gdy
+  go nie ma, pozwala utworzyć nowy. Wcześniejsze treningi są dostępne z historii.
+- Utworzony trening od razu trafia do historii. Nie ma statusu „rozpoczęty”
+  ani „zakończony”; trening można później edytować, w tym zmienić notatkę
+  i ręcznie podany czas trwania.
+- Nowe ćwiczenie w treningu pokazuje trzy puste wiersze serii. Sama obecność
+  pustego wiersza na ekranie nie tworzy rekordu. Zapis zaczyna się od
+  pierwszej wpisanej poprawnej wartości, a niepełną serię można uzupełnić
+  później. Statystyki uwzględniają tylko pełne serie.
+
 ## Nongoals (MVP)
 
 - funkcje społecznościowe
 - auto-coaching oparty o AI
 - rozbudowane śledzenie żywienia jako część core
+- planer i szablony treningów oraz integracja z zegarkiem
 
 ## Implikacje techniczne
 
