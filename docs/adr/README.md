@@ -51,10 +51,12 @@ decyzji tylko po to, żeby dokumenty odzwierciedlały dzisiejszy kod.
 | [0004](0004-wzorzec-repository.md) | Izolacja dostępu do danych wzorcem Repository | Zastąpiony | Zastąpiony przez [0010](0010-rozwoj-wzorca-repository.md) |
 | [0005](0005-relacyjny-model-danych.md) | Znormalizowany, relacyjny model danych | Zaakceptowany | — |
 | [0006](0006-logika-ekranow-w-custom-hookach.md) | Logika ekranów w custom hookach i model formularza | Zaakceptowany | — |
-| [0007](0007-struktura-projektu-i-konwencje.md) | Struktura projektu i konwencje kodu | Zaakceptowany | — |
+| [0007](0007-struktura-projektu-i-konwencje.md) | Struktura projektu i konwencje kodu | Zastąpiony | Zastąpiony przez [0011](0011-struktura-projektu-i-nazewnictwo.md) |
 | [0008](0008-dwujezyczne-wyszukiwanie-cwiczen.md) | Dwujęzyczne, tolerancyjne wyszukiwanie ćwiczeń | Zaakceptowany | — |
 | [0009](0009-offline-first-i-przyszly-backend.md) | Offline-first i przygotowanie na przyszły backend | Zaakceptowany | Uzupełnia [0003](0003-offline-first-z-asyncstorage.md) |
 | [0010](0010-rozwoj-wzorca-repository.md) | Rozwój wzorca Repository (ADR 0004 v2) | Zaakceptowany (tymczasowy) | Zastępuje [0004](0004-wzorzec-repository.md) |
+| [0011](0011-struktura-projektu-i-nazewnictwo.md) | Struktura projektu i nazewnictwo plików | Zaakceptowany | Zastępuje [0007](0007-struktura-projektu-i-konwencje.md) |
+| [0012](0012-testy-jednostkowe-w-vitest.md) | Testy jednostkowe w Vitest | Zaakceptowany | — |
 
 ## Jak dodać nowy ADR
 

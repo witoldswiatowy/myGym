@@ -91,12 +91,14 @@ z komendą resetowania.
 
 - [ ] **B-011 — Uporządkuj menu, style i nagłówki ekranów.**
   Priorytet: średni. Źródło: review C5, W5, S3–S5; roadmapa 0.2, 2.2–2.3.
+  Podział katalogów: [ADR 0011](adr/0011-struktura-projektu-i-nazewnictwo.md).
   Gotowe, gdy menu zachowuje funkcje bez pustego ekranu, pliki stylów nie
   trafiają do tras Expo Router, a wspólny nagłówek korzysta z tokenów,
   respektuje bezpieczny obszar ekranu i nie dubluje tytułu treningu.
   Wspólne kolory i odstępy mają jedno źródło.
 - [ ] **B-012 — Ujednolić nazewnictwo plików kodu.**
-  Priorytet: niski. Źródło: review N3; uzgodniona konwencja kebab-case.
+  Priorytet: niski. Źródło: review N3;
+  [konwencja kebab-case w ADR 0011](adr/0011-struktura-projektu-i-nazewnictwo.md).
   Gotowe, gdy nazwy plików kodu, w tym modeli i współdzielonego ekranu,
   są w kebab-case z zachowaniem nazw wymaganych przez Expo Router. Importy
   mają poprawną pisownię, a nazwy typów i komponentów pozostają bez zmian.
@@ -118,6 +120,7 @@ z komendą resetowania.
   a nieoczekiwany błąd renderowania ma czytelny ekran awaryjny.
 - [ ] **B-016 — Uzupełnij testy i uporządkuj uruchamianie projektu.**
   Priorytet: średni. Źródło: review N1–N2 i rekomendacja testów; roadmapa 2.5.
+  Zasady testów jednostkowych: [ADR 0012](adr/0012-testy-jednostkowe-w-vitest.md).
   Gotowe, gdy usunięto nieprzydatną komendę resetowania szablonu,
   opisano działające polecenia, odtwarzalnie określono wersje narzędzi
   testowych i sprawdzono istotne zachowanie debounce zapisu. Testy

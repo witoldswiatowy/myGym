@@ -1,6 +1,6 @@
 # ADR 0007: Struktura projektu i konwencje kodu
 
-- **Status:** Zaakceptowany
+- **Status:** Zastąpiony przez [ADR 0011](0011-struktura-projektu-i-nazewnictwo.md)
 - **Data:** 2026-06-30
 - **Decydenci:** zespół myGym
 
@@ -64,3 +64,7 @@ a granice odpowiedzialności (UI / logika / dane) były wyraźne.
   świadomości wyjątku.
 - `app-example/` **zaśmieca repozytorium** do czasu usunięcia i może mylić przy
   wyszukiwaniu w kodzie.
+
+## Historia zmian
+
+- 2026-12-28 — ADR zastąpiono przez ADR 0011; pierwotną treść zachowano.
