@@ -1,50 +1,44 @@
-# Welcome to your Expo app 👋
+# myGym
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+myGym to aplikacja do zapisywania treningów siłowych, tworzona w React Native
+i Expo. Ma zastąpić arkusz na siłowni: podstawowy zapis ma działać bez konta
+i internetu, a bardziej zaawansowana analiza ma być opcjonalna.
 
-## Get started
+Projekt jest w budowie. Już teraz możesz przeglądać bibliotekę ćwiczeń,
+wyszukiwać po polsku i angielsku oraz dodawać własne ćwiczenia. Żeby
+sprawdzić edycję serii, wybierz przykładowy trening w zakładce **History**.
+Zmiany są zapisywane lokalnie; aplikacja nie synchronizuje ich między
+urządzeniami. Pełny przepływ tworzenia treningu nie jest jeszcze gotowy.
 
-1. Install dependencies
+## Uruchomienie lokalne
 
-   ```bash
-   npm install
-   ```
+Użyj aktualnego wydania Node.js 24 LTS i npm. W katalogu projektu wykonaj:
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm ci
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Na telefonie ze zgodną wersją Expo Go zeskanuj kod QR z terminala. To tryb
+deweloperski, który korzysta z uruchomionego serwera Expo. Instalacja
+niezależna od serwera na iPhonie jest jeszcze [do sprawdzenia](docs/wyzwania.md#1-bezpłatne-korzystanie-z-aplikacji-na-iphonie).
 
-## Learn more
+| Komenda | Gdzie uruchamia aplikację |
+| --- | --- |
+| `npm run web` | W przeglądarce. |
+| `npm run android` | Na emulatorze Androida lub podłączonym urządzeniu. |
+| `npm run ios` | W symulatorze iOS. Wymaga macOS i Xcode. |
 
-To learn more about developing your project with Expo, look at the following resources:
+## Sprawdzanie kodu
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+| Komenda | Co sprawdza |
+| --- | --- |
+| `npm test` | Testy jednostkowe w Vitest. |
+| `npm run lint` | Reguły ESLint. |
+| `npx tsc --noEmit` | Typy bez generowania plików JavaScript. |
 
-## Join the community
+## Dokumentacja
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Zacznij od [przewodnika po dokumentacji](docs/README.md), w którym są zasady
+pracy i odnośniki do decyzji architektonicznych. Aktualny plan MVP i kolejne
+zadania znajdziesz w [backlogu](docs/backlog.md).

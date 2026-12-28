@@ -25,11 +25,6 @@ z komendą resetowania.
 
 ## Teraz
 
-- [ ] **B-001 — Uporządkuj dokumentację i pracę agentów.**
-  Priorytet: wysoki. Źródło: przegląd dokumentacji.
-  Gotowe, gdy przewodnik wskazuje jedno miejsce z zadaniami, potrzebne
-  pozycje ze starych raportów są rozliczone, agenci korzystają z backlogu,
-  ADR-y mają spójne statusy i powiązania, a README projektu opisuje myGym.
 - [ ] **B-002 — Zachowaj część ułamkową ciężaru.**
   Priorytet: MVP. Źródło: review C1; roadmapa 1.6.
   Gotowe, gdy `72,5` i `72.5` po ponownym otwarciu dają wartość `72,5`,
@@ -170,3 +165,13 @@ z komendą resetowania.
   zmianę kolejności serii i osobne zadania na wykresy oraz estymację 1RM.
   [Zegarek i timer](wyzwania.md#2-zegarek-tętno-i-timer) pozostają tematami
   do zbadania, nie wymaganiami MVP.
+
+## Ukończone
+
+- [x] **B-001 — Uporządkuj dokumentację i pracę agentów.**
+  Priorytet: wysoki. Źródło: przegląd dokumentacji.
+  Gotowe, gdy przewodnik wskazuje jedno miejsce z zadaniami, potrzebne
+  pozycje ze starych raportów są rozliczone, agenci korzystają z backlogu,
+  ADR-y mają spójne statusy i powiązania, a README projektu opisuje myGym.
+  Wynik: [przewodnik po dokumentacji](README.md) i nowy
+  [README projektu](../README.md) prowadzą do backlogu.
