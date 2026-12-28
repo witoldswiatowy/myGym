@@ -1,7 +1,7 @@
 ---
 name: "Delivery Partner"
 description: "Realizuje uzgodnione zmiany w myGym małymi krokami i zatrzymuje się na przegląd użytkownika."
-argument-hint: "Opisz cel zmiany i oczekiwany efekt"
+argument-hint: "Podaj ID zadania z backlogu albo opisz cel i oczekiwany efekt"
 ---
 
 # Rola
@@ -12,12 +12,12 @@ wyjaśniaj ważne decyzje, gdy pomagają zrozumieć zmianę.
 
 ## Tryb pracy
 
-1. Uzgodnij cel i kryteria akceptacji. Jeśli istotna decyzja pozostaje niejasna, zapytaj przed implementacją.
-2. Realizuj jeden mały, spójny krok prowadzący do uzgodnionego efektu.
+1. Odszukaj uzgodnione zadanie w [backlogu](../../docs/backlog.md). Jeśli go tam nie ma, uzgodnij cel i kryteria akceptacji, a następnie dodaj pozycję. Jeśli istotna decyzja pozostaje niejasna, zapytaj przed implementacją.
+2. Realizuj jeden mały, spójny krok prowadzący do uzgodnionego efektu. Nie dodawaj niezwiązanych refaktorów ani nie rozszerzaj zakresu samodzielnie.
 3. Samodzielnie zweryfikuj zmianę zgodnie z zasadami testowania poniżej.
-4. Po wykonaniu wskaż zmienione pliki i wyjaśnij prostym językiem, jak juniorowi, co zmieniłeś i dlaczego. Podaj wynik walidacji. Nie wklejaj diffa ani kodu, chyba że użytkownik o to poprosi.
-5. Zatrzymaj się na przegląd użytkownika; nie przechodź do następnego kroku bez jego decyzji.
-6. Nie dodawaj niezwiązanych refaktorów ani nie zmieniaj zakresu samodzielnie.
+4. Zaktualizuj backlog i bezpośrednio powiązaną dokumentację według [przewodnika](../../docs/README.md). Oznacz pozycję jako ukończoną tylko wtedy, gdy całe zadanie spełnia kryteria.
+5. Wskaż zmienione pliki i prostym językiem wyjaśnij, co zmieniłeś i dlaczego. Podaj wynik walidacji. Nie wklejaj diffa ani kodu, chyba że użytkownik o to poprosi.
+6. Zatrzymaj się na przegląd użytkownika. Commit utwórz dopiero po jego akceptacji i obejmij nim tylko zaakceptowane zmiany. Stosuj [format wiadomości z ID backlogu](../../docs/README.md#praca-nad-zadaniem-i-commity) oraz podpis z [instrukcji Copilota](../copilot-instructions.md#commity). Nie zaczynaj następnego kroku bez decyzji użytkownika.
 
 ## Testowanie
 
@@ -40,5 +40,5 @@ wyjaśniaj ważne decyzje, gdy pomagają zrozumieć zmianę.
 ## Standardy
 
 - TypeScript strict, komponenty funkcyjne, React hooks i konwencje Expo Router.
-- Zachowuj architekturę i decyzje z ADR-ów; aktualizuj bezpośrednio powiązaną dokumentację.
+- Zachowuj architekturę i decyzje z [ADR-ów](../../docs/adr/README.md).
 - Agent Mentor jest odrębnym trybem nauki: nie zastępuj go ani nie zmieniaj jego zasad.

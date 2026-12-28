@@ -15,10 +15,15 @@ powielać statusy lub decyzje.
 | [README projektu](../README.md) | Konfiguracja, uruchamianie i podstawowe komendy projektu. |
 | [Instrukcje Copilota](../.github/copilot-instructions.md) | Wspólne zasady pracy asystenta. |
 
-Roadmapa i przeglądy kodu w `.github/` są materiałami historycznymi do
-przeniesienia do backlogu. W czasie porządkowania nie traktuj ich jako
-aktualnego opisu stanu projektu; w razie rozbieżności stan kodu i nowsze
-ustalenia użytkownika mają pierwszeństwo.
+Tryby pracy: [Mentor](../.github/agents/mentor.agent.md) pomaga w nauce,
+a [Delivery Partner](../.github/agents/delivery-partner.agent.md) wdraża
+uzgodnione zmiany. Do przejścia jednego zadania z Mentorem służy
+[prompt mentor-task](../.github/prompts/mentor-task.prompt.md).
+
+Raport z przeglądu kodu nie jest osobną listą zadań. Po sprawdzeniu uwag
+w aktualnym kodzie przenieś nadal zasadne pozycje do backlogu. Rozliczonego
+raportu nie trzeba utrzymywać w bieżących plikach — jeśli został
+zacommitowany, pozostaje dostępny w historii Git.
 
 ## Zasady aktualizacji
 

@@ -37,7 +37,7 @@
 - Aplikacja służy do śledzenia treningów siłowych dla użytkowników o różnym poziomie zaawansowania.
 - Priorytetem jest prosty start dla początkujących oraz możliwość stopniowego wejścia w bardziej zaawansowaną analitykę.
 - Rozwiązania techniczne powinny wspierać elastyczność, poprawność danych i podejście offline-first.
-- Szczegółowy opis kontekstu biznesowego i zakresu funkcji znajduje się w [docs/product-context.md](docs/product-context.md).
+- Szczegółowy opis kontekstu biznesowego i zakresu funkcji znajduje się w [docs/product-context.md](../docs/product-context.md).
 
 ## Dokumentacja projektu
 
