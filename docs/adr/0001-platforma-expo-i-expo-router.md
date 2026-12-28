@@ -13,11 +13,13 @@ mały, a priorytetem jest **szybki start** i jak najmniej konfiguracji natywnej
 
 ## Decyzja
 
-Budujemy aplikację na **Expo SDK 54** z **React Native 0.81 / React 19** i
-korzystamy z **Expo Router** (routing oparty o strukturę plików w katalogu
-[`app/`](../../app)).
+Budujemy aplikację na **Expo i React Native** i korzystamy z **Expo Router**
+(routing oparty o strukturę plików w katalogu [`app/`](../../app)). Punktem
+wyjścia były Expo SDK 54, React Native 0.81 i React 19. Bieżące wersje zależności
+sprawdzamy w [`package.json`](../../package.json).
 
-Konkretne ustawienia (zob. [`app.json`](../../app.json)):
+Ustawienia przyjęte przy tej decyzji (bieżąca konfiguracja w
+[`app.json`](../../app.json)):
 
 - `newArchEnabled: true` — włączona Nowa Architektura React Native.
 - `experiments.reactCompiler: true` — automatyczna memoizacja przez React Compiler.
@@ -25,8 +27,8 @@ Konkretne ustawienia (zob. [`app.json`](../../app.json)):
 - `scheme: "mygym"` — deep linking.
 - Nawigacja główna oparta o `Tabs` z Expo Router (zob. [`app/_layout.tsx`](../../app/_layout.tsx)).
 
-Każdy ekran to plik `index.tsx` w odpowiednim folderze (`app/workout/`,
-`app/history/`, `app/exercises/` itd.) — ścieżka w systemie plików = ścieżka URL.
+Ścieżki wynikają ze struktury plików, np.
+[`app/workout/index.tsx`](../../app/workout/index.tsx) definiuje trasę `/workout`.
 
 ## Konsekwencje
 
@@ -42,8 +44,8 @@ Każdy ekran to plik `index.tsx` w odpowiednim folderze (`app/workout/`,
 
 - Zależność od cyklu wydawniczego Expo i częściowy **vendor lock-in**.
 - Moduły natywne spoza ekosystemu Expo wymagają dev/custom buildów.
-- `newArchEnabled` oraz `reactCompiler` to ustawienia świeże/eksperymentalne —
-  trzeba monitorować zgodność bibliotek.
+- Aktualizacje Expo i funkcji takich jak React Compiler wymagają sprawdzenia
+  zgodności bibliotek.
 
 ## Rozważane alternatywy
 
@@ -51,3 +53,8 @@ Każdy ekran to plik `index.tsx` w odpowiednim folderze (`app/workout/`,
   ale znacznie wyższy koszt utrzymania; odrzucone na rzecz szybkości MVP.
 - **React Navigation konfigurowane ręcznie** — bardziej elastyczne, ale więcej
   kodu; Expo Router i tak korzysta z React Navigation pod spodem.
+
+## Historia zmian
+
+- 2026-12-28 — oddzielono pierwotne wersje i ustawienia od bieżącej konfiguracji.
+  Wybór Expo i Expo Router pozostaje bez zmian.

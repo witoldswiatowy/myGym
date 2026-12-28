@@ -19,11 +19,12 @@ a komponenty pozostają w większości prezentacyjne.
 
 - [`use-workout-screen.ts`](../../src/hooks/use-workout-screen.ts) trzyma stan
   ekranu treningu i operacje na nim; komponent ekranu głównie renderuje wynik.
-- **Osobny model formularza** — `SetForm` przechowuje pola edytowalne jako `string`
-  (bo natywne pola tekstowe operują na stringach), a konwersja do/z modelu
-  domenowego `WorkoutSet` (liczby) odbywa się przez funkcje `mapSet` / `toWorkoutSet`.
-  Dzięki temu warstwa domenowa pozostaje „czysta” (liczby, typy unii), a UI ma
-  wygodny dla inputów kształt danych.
+- **Osobny model formularza** — [`WorkoutSetForm`](../../src/models/workout-set-form.ts)
+  przechowuje ciężar i liczbę powtórzeń jako tekst, zgodnie z tym, jak działają
+  natywne pola tekstowe. W modelu domenowym `WorkoutSet` wartości te są liczbami.
+  Konwersję obsługują `mapWorkoutSetToForm` i `mapWorkoutSetFormToModel`
+  z osobnego modułu [`workout-set-form.mapper.ts`](../../src/hooks/workout-set-form.mapper.ts),
+  dzięki czemu mapowanie można testować bez uruchamiania hooka.
 - **Debounce** dla operacji reagujących na pisanie (np. wyszukiwanie) realizuje
   [`use-debounced-value.ts`](../../src/hooks/use-debounced-value.ts).
 
@@ -43,3 +44,8 @@ a komponenty pozostają w większości prezentacyjne.
 - Stan jest **lokalny dla ekranu** (`useState`). Nie ma globalnego store'a — jeśli
   stan zacznie być współdzielony między ekranami, trzeba będzie rozważyć
   React Context lub bibliotekę typu Zustand (osobny, przyszły ADR).
+
+## Historia zmian
+
+- 2026-12-28 — zaktualizowano nazwę modelu formularza i opis wydzielonego
+  mapowania. Podział odpowiedzialności między UI, hookiem i domeną nie zmienił się.
