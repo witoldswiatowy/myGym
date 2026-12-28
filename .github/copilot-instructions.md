@@ -17,6 +17,10 @@
 - Szczegółowy tryb pracy zależy od wybranego agenta; wspólne instrukcje nie narzucają trybu nauki ani dostarczania zmian.
 - Bądź zwięzły, ale nie pomijaj istotnych wyjaśnień dla początkującego.
 
+## Commity
+
+- W każdym commicie tworzonym przez Copilota używaj dokładnie `Co-authored-by: Copilot <Copilot@users.noreply.github.com>`, bez prefiksu liczbowego w adresie.
+
 ## Standard kodu
 
 - TypeScript strict, functional components, React hooks.
@@ -34,3 +38,8 @@
 - Priorytetem jest prosty start dla początkujących oraz możliwość stopniowego wejścia w bardziej zaawansowaną analitykę.
 - Rozwiązania techniczne powinny wspierać elastyczność, poprawność danych i podejście offline-first.
 - Szczegółowy opis kontekstu biznesowego i zakresu funkcji znajduje się w [docs/product-context.md](docs/product-context.md).
+
+## Dokumentacja projektu
+
+- Mapa dokumentów, źródła prawdy i zasady ich aktualizacji znajdują się w [docs/README.md](../docs/README.md).
+- Zadania i ich status prowadź w backlogu; przy zmianie kodu aktualizuj bezpośrednio powiązaną dokumentację.
