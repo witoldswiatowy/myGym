@@ -3,6 +3,7 @@
 - **Status:** Zaakceptowany
 - **Data:** 2026-12-20
 - **Decydenci:** zespół myGym
+- **Uzupełnia:** [ADR 0003](0003-offline-first-z-asyncstorage.md)
 
 ## Kontekst
 
@@ -26,7 +27,7 @@ tej decyzji.
 - **Rozdzielamy odpowiedzialności** — interfejs prezentuje dane, logika
   aplikacji realizuje reguły treningowe, a warstwa danych odpowiada za ich
   lokalny odczyt i zapis. Kierunek ten rozwija decyzję o repozytoriach
-  ([ADR 0004](0004-wzorzec-repository.md)).
+  ([ADR 0010](0010-rozwoj-wzorca-repository.md)).
 - **Logika potrzebna offline pozostaje w aplikacji** — przyszły backend jej
   w całości nie zastępuje. Backend będzie odpowiadał m.in. za konta,
   uwierzytelnianie i autoryzację dostępu, synchronizację oraz serwerowy zapis
@@ -49,8 +50,8 @@ Ekrany → logika aplikacji → lokalny zapis
                        backend i baza serwera
 ```
 
-Decyzja uzupełnia [ADR 0003](0003-offline-first-z-asyncstorage.md): w MVP
-nadal nie zakładamy backendu ani kont, a AsyncStorage pozostaje obecnym wyborem.
+W MVP nadal nie zakładamy backendu ani kont, a AsyncStorage pozostaje obecnym
+wyborem.
 Ten ADR nie zmienia jeszcze sposobu zapisu danych ani nie wdraża nowych funkcji.
 
 ## Konsekwencje
@@ -86,3 +87,8 @@ Ten ADR nie zmienia jeszcze sposobu zapisu danych ani nie wdraża nowych funkcji
 - **Tylko dane lokalne bez przyszłego backendu** — prostsze utrzymanie, ale
   bez planowanej synchronizacji między urządzeniami; nie zamykamy tej drogi
   dla osób, które nie chcą korzystać z konta.
+
+## Historia zmian
+
+- 2026-12-28 — wskazano w nagłówku relację z ADR 0003 i zaktualizowano
+  odnośnik do decyzji o repozytoriach. Założenia offline-first pozostają bez zmian.

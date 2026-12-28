@@ -32,7 +32,7 @@ zacommitowany, pozostaje dostępny w historii Git.
 | Kończysz zadanie lub zmieniasz jego zakres | Backlog: status, wynik i kryterium ukończenia. |
 | Znajdujesz nowy błąd lub dług techniczny | Backlog: nowa pozycja z ID, priorytetem, źródłem i kryterium ukończenia. |
 | Ustalasz zachowanie produktu | Kontekst produktu; zadanie wdrożeniowe pozostaje w backlogu. |
-| Wybierasz rozwiązanie architektoniczne | ADR oraz jego indeks; po wdrożeniu zmień status propozycji na zaakceptowany. |
+| Wybierasz rozwiązanie architektoniczne | ADR oraz jego indeks; stan wdrożenia prowadź w backlogu. |
 | Rozstrzygasz otwarte wyzwanie | Wyzwania oraz właściwy ADR, kontekst produktu lub backlog. |
 | Zmieniasz sposób uruchomienia lub testowania projektu | README projektu. |
 | Zmieniasz zasady pracy asystenta | Instrukcje Copilota lub właściwy plik agenta. |
@@ -42,19 +42,8 @@ samego zadania. Nie utrzymuj drugiej listy statusów poza backlogiem.
 
 ## Zasady ADR
 
-- Nową, jeszcze nierozstrzygniętą decyzję zapisuj jako ADR „Proponowany”.
-  Propozycję można edytować przed akceptacją.
-- Po akceptacji decyzji nie zmieniaj jej wstecz. Korekty statusu, relacji,
-  linków, nazw i innych niezmieniających decyzji faktów są dozwolone; wpisz
-  je z datą w sekcji „Historia zmian”.
-- Zmiana zaakceptowanej decyzji wymaga nowego ADR, który wskazuje, co
-  zastępuje. Poprzedni ADR zachowuje treść historyczną i otrzymuje odpowiedni
-  status.
-- ADR-y uzupełniające się pozostają aktywne równocześnie; opisz relację w obu
-  dokumentach i w indeksie.
-- Decyzje, które zaszły przed przyjęciem tych zasad, można jednorazowo
-  uporządkować redakcyjnie. Zachowaj numery i relacje, a zakres porządkowania
-  odnotuj w „Historii zmian”.
+Zasady statusów, powiązań i korekt redakcyjnych oraz instrukcja tworzenia
+nowego ADR-a są w [przewodniku ADR](adr/README.md#format-i-status).
 
 ## Praca nad zadaniem i commity
 

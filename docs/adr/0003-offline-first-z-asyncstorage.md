@@ -3,6 +3,7 @@
 - **Status:** Zaakceptowany
 - **Data:** 2026-06-30
 - **Decydenci:** zespół myGym
+- **Uzupełniony przez:** [ADR 0009](0009-offline-first-i-przyszly-backend.md)
 
 ## Kontekst
 
@@ -49,6 +50,11 @@ Jako warstwę trwałości wybieramy **`@react-native-async-storage/async-storage
 
 - **expo-sqlite / SQLite** — realne zapytania i relacje; odrzucone na rzecz prostoty
   MVP, ale to naturalna ścieżka migracji, gdy dane urosną. Wzorzec Repository
-  ([ADR 0004](0004-wzorzec-repository.md)) ma tę zmianę ułatwić.
+  ([ADR 0010](0010-rozwoj-wzorca-repository.md)) ma tę zmianę ułatwić.
 - **WatermelonDB / MMKV** — wydajniejsze, ale wprowadzają dodatkową złożoność
   nieuzasadnioną na tym etapie.
+
+## Historia zmian
+
+- 2026-12-28 — dodano relację z ADR 0009 i zaktualizowano odnośnik do decyzji
+  o repozytoriach. Wybór AsyncStorage dla MVP pozostaje bez zmian.

@@ -1,6 +1,6 @@
 # ADR 0004: Izolacja dostępu do danych wzorcem Repository
 
-- **Status:** Zaakceptowany
+- **Status:** Zastąpiony przez [ADR 0010](0010-rozwoj-wzorca-repository.md)
 - **Data:** 2026-06-30
 - **Decydenci:** zespół myGym
 
@@ -49,3 +49,7 @@ Zasady:
 - Repozytoria są **statycznymi obiektami** (brak interfejsów / wstrzykiwania
   zależności). Jeśli pojawi się potrzeba mockowania w testach, warto rozważyć
   wprowadzenie abstrakcji/interfejsu.
+
+## Historia zmian
+
+- 2026-12-28 — ADR zastąpiono przez ADR 0010; pierwotną treść decyzji zachowano.
